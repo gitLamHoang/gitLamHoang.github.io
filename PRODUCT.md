@@ -17,11 +17,11 @@ Both arrive from a link (LinkedIn, CV, email signature, GitHub), on a laptop or 
 
 ## Product Purpose
 
-Harvey Phan's portfolio ("Harvey's Hub"). It shows his robotics and AI work, with each project's claim, measured result, and main limit, so a reader can check the evidence rather than take his word for it.
+Harvey Phan's portfolio. It shows his robotics and AI work to robotics companies (Tesla, Unitree, Boston Dynamics and the like) and lab people: each project's method and headline result, with the full write-up and its limit one click away.
 
 ## Positioning
 
-Every result comes with how it was measured and what it can't do yet. Harvey's READMEs already work this way; the site makes that honesty visible. The proof is the work running: a replayed HARP simulation run from its own logs, a live crowd-avoidance model in the browser, and a typeset proof checked by tests.
+Minimal, quiet and exact, like an antique engraved print: one Stanford etching with Harvey's G1 walking a waypoint route on the Quad (the same waypoint model as his HARP PRs), his name set as the print's title, and every project as its own plate in the same ink. Numbers on the home page are headline results; each write-up states the result and its main limit on one quiet line.
 
 ## Operating Context
 
@@ -31,22 +31,23 @@ Every result comes with how it was measured and what it can't do yet. Harvey's R
 
 ## Capabilities and Constraints
 
-- Pages: home, one write-up per project (`/work/<slug>`), the crowd lab (`/lab`), 404. Command palette (⌘K), dark only (decided 2026-11-03), print-as-CV stylesheet, per-project link-preview cards.
-- Interactive pieces: HARP replay with log-synced overlay, recorded-run explorer, live crowd-navigation lab (a browser model of the method, not HARP's controller code), balancing-matrix method panel.
-- Decided 2026-11-03: the crowd lab and run explorer move off the home page to their own page; the home page keeps the replay.
-- Decided 2026-11-03: the HARP entry gets updated to the latest simulation run and technical state from Harvey's HARP checkout.
-- Decided 2026-11-04: the home page follows Harvey's resume. Order: Projects, Experience, People I've met, then Research and one band for Education, Skills, and Awards. Each project reads like a resume entry, its method and technical choices first, then the result with its limit. The poster's sentence says Harvey is interested in robotics and AI, not his HARP title. Experience keeps its waypoint timeline. No sections that are mostly empty space.
+- Pages: home, one write-up per project (`/work/<slug>`), 404. Command palette (⌘K), light only (decided 2026-11-28), print-as-CV stylesheet, per-project link-preview cards captured from the pages (`scripts/og.mjs`).
+- Interactive piece: the hero's G1 walks HARP's waypoint model (`src/lib/route-model.ts`); clicking or tapping the lawn gives it a new waypoint.
+- Decided 2026-11-28: the HARP replay video, the crowd lab page and the run explorer are removed; the HARP write-up shows a still from the recorded run instead.
+- Decided 2026-11-28: home order is Work, About (with Experience, Stanford Movement Lab first), People I've met, then Research, awards and education. Projects on the home page show a plate, one line and the headline number; the Claim / Result / Limit blocks are gone, and the limit stays as one quiet line on each write-up.
+- Stanford Movement Lab entry (Harvey, 2026-11-28): Humanoid Robots Researcher, Nov 2026 - Present, "Mentored by Takara Truong", "Working on: Reinforcement Learning and Diffusion". No description until Harvey writes one.
 - Static output only; no backend, CMS, analytics, contact form, or blog.
 
 ## Brand Commitments
 
-- Name: Harvey Phan everywhere; legal name Phan Hoang Lam once in the footer; paper citations keep the published name Phan Hoang Lam. Site title "Harvey's Hub".
+- Name: Harvey Phan everywhere; legal name Phan Hoang Lam once in the footer; paper citations keep the published name Phan Hoang Lam. The site is called "Harvey Phan" (decided 2026-11-28; "Harvey's Hub" and its "receipts" line are retired).
 - One verified Harvey Specter (Suits) quote per home-page section and on the 404, each matched word for word against an episode transcript. Quotes stay in `src/data/quotes.ts`.
 - Copy: direct, specific, sentence case, no em dashes, no excess adjectives, technical and professional.
-- Harvey's words for the feel he wants: professional, robust, smooth, minimal, and still very creative, with beautiful animation and graphics.
+- Harvey's words for the feel he wants: professional, robust, smooth, minimal, and still very creative, with beautiful animation and graphics. As of 2026-11-28: minimalistic but luxury, clean, professional, captivating, worthy of Tesla, Unitree or Boston Dynamics.
 - Rejected before: the "report and instrument" redesign (IBM Carbon structure, Plex type), 2026-11-02, as not different enough.
 - Rejected 2026-11-03: the "launch film" redesign (graphite cinema, Switzer), as too simple and not designed well.
 - Rejected 2026-11-04: the elaya case-file site (flat black SaaS look), as having "no animations, no nice background, no creative idea".
+- Replaced 2026-11-28: the screen-printed night poster of Stanford. New direction from Harvey's reference (an engraved cobalt-on-cream footer): cream paper, one cobalt ink, AI-generated copperplate etchings (the Quad with Hoover Tower and the G1, the Dish in the foothills, one plate per project), one quiet sans (Instrument Sans), the name as a monument.
 - Pinned 2026-11-04: impeccable runs the process; the look follows Harvey's reference, an illustrated night poster (the "Villa Castagneto" screenshot): a full-bleed drawn night scene, navy ground, cream and vermilion type, gold outline details, screen-print grain, a condensed poster face for headlines, a classic serif for the nav, vertical side tabs, and a strip along the bottom. The scene is Stanford at night (Hoover Tower, the Main Quad arcades, palms, a full moon) with the G1 walking its waypoints, drawn in code so it can move. Harvey's copy rules still win: dates like LinkedIn.
 
 ## Evidence on Hand
@@ -58,7 +59,7 @@ Every result comes with how it was measured and what it can't do yet. Harvey's R
 
 ## Product Principles
 
-1. No claim, metric, or date without a source. A measured number never appears without its limit.
+1. No claim, metric, or date without a source. Each write-up pairs its measured result with its main limit; the home page shows the headline number only (Harvey, 2026-11-28).
 2. Show the work running before describing it.
 3. Separate Harvey's part from the team's platform.
 4. Pfizer is always the "AI Engineer Apprenticeship" (role AI Engineer Apprentice, Jun to Sep 2026); never "extern" or "externship". The public pharma repo is a public continuation, never Pfizer code. EEG uses 79.9% balanced accuracy on 22 unseen participants.

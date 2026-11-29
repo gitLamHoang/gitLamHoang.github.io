@@ -1,5 +1,9 @@
 ---
 title: Hourly taxi demand forecasting for New York City
+short: 'Taxi demand for New York City'
+line: 'One-hour-ahead pickup forecasts for all 262 taxi zones, with nothing seen from the future.'
+plate: ../../assets/art/plate-nyc.jpg
+plateAlt: 'An etching of a Manhattan avenue seen from above, full of taxis, with Central Park in the distance.'
 summary: One-hour-ahead pickup forecasts for all 262 NYC Taxi Zones under a strict no-leakage contract, with walk-forward evaluation and an interactive explorer.
 org: Independent project
 role: Sole developer

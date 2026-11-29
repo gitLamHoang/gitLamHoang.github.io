@@ -56,6 +56,33 @@
         ],
         "createdAt": "2026-11-04T04:42:08.762Z",
         "reason": "System monospace for literal <code> only; the shipped type system is Geist"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument sans",
+        "files": [
+          ".taste-skill/mock/index.html"
+        ],
+        "createdAt": "2026-11-29T01:05:53.564Z",
+        "reason": "throwaway redesign mockup; the new type system replaces DESIGN.md once Harvey approves it"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sans\",system-ui,sans-serif",
+        "files": [
+          ".taste-skill/mock/index.html"
+        ],
+        "createdAt": "2026-11-29T01:05:53.592Z",
+        "reason": "throwaway redesign mockup; the new type system replaces DESIGN.md once Harvey approves it"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          ".taste-skill/mock/index.html"
+        ],
+        "createdAt": "2026-11-29T01:08:59.503Z",
+        "reason": "user confirmed: Harvey picked 'Light only: cream paper and cobalt ink, like the reference' on 2026-11-28; the cream is the reference's paper"
       }
     ]
   }

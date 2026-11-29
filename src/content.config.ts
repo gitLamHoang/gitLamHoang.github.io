@@ -10,6 +10,13 @@ const work = defineCollection({
     z
       .object({
         title: z.string(),
+        /** Short title for the home page list and the write-up heading; two lines at most on a phone. */
+        short: z.string().max(34),
+        /** One line under the project's plate on the home page. */
+        line: z.string(),
+        /** The project's engraved plate (generated art, cobalt on cream). */
+        plate: image(),
+        plateAlt: z.string(),
         summary: z.string(),
         /** Organization the work was done for or with; shown as the entry's kicker. */
         org: z.string(),
@@ -43,8 +50,6 @@ const work = defineCollection({
             fit: z.enum(['cover', 'contain']).default('cover'),
           })
           .optional(),
-        /** Project-specific media block on the detail page. */
-        showcase: z.enum(['none', 'harp']).default('none'),
         /** Where each fact came from. Not rendered. */
         sources: z.array(z.string()).min(1),
       })

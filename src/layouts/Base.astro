@@ -1,7 +1,5 @@
 ---
-import '@fontsource-variable/big-shoulders-display';
-import '@fontsource/young-serif';
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -16,10 +14,12 @@ interface Props {
   image?: string;
   /** Extra schema.org objects for this page. */
   structured?: Record<string, unknown>[];
+  /** The home page lays the bar over its plate instead of above the page. */
+  home?: boolean;
 }
 
-const { title, description = person.description, image = '/og.png', structured = [] } = Astro.props;
-const pageTitle = title ? `${title} | ${person.siteTitle}` : person.siteTitle;
+const { title, description = person.description, image = '/og.png', structured = [], home = false } = Astro.props;
+const pageTitle = title ? `${title} | ${person.siteTitle}` : `${person.name}, robotics and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 
@@ -41,7 +41,7 @@ const jsonLd = structured.length ? [personLd, ...structured] : personLd;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -49,14 +49,14 @@ const jsonLd = structured.length ? [personLd, ...structured] : personLd;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#091127" />
+    <meta name="theme-color" content="#f7f2e7" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={person.siteTitle} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={title ? `${title}, by ${person.name}` : `${person.siteTitle}: ${person.name}'s portfolio`} />
+    <meta property="og:image:alt" content={title ? `${title}, by ${person.name}` : `${person.name}'s portfolio`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -69,25 +69,40 @@ const jsonLd = structured.length ? [personLd, ...structured] : personLd;
     <script is:inline data-goatcounter="https://harveyphan.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
   </head>
-  <body>
+  <body class:list={{ 'is-home': home }}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <!-- One shared filter prints photographs in the page's ink: shadows cobalt, highlights paper. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <filter id="duotone" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.30 0.59 0.11 0 0  0.30 0.59 0.11 0 0  0.30 0.59 0.11 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.106 0.949" />
+          <feFuncG type="table" tableValues="0.169 0.914" />
+          <feFuncB type="table" tableValues="0.314 0.835" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
+    <Header home={home} />
     <main id="main">
       <slot />
     </main>
     <Footer />
     <CommandPalette />
     <script>
-      // Sections rise into place once as they reach the viewport (never replayed on scroll back).
+      // The parts of each section rise into place once as it reaches the viewport.
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        [...el.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(i)));
+      });
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
-            if (!e.isIntersecting) continue;
+            // A fast scroll can jump straight past an element; anything above the fold counts as seen.
+            if (!e.isIntersecting && e.boundingClientRect.top > 0) continue;
             e.target.classList.add('is-in');
             io.unobserve(e.target);
           }
         },
-        { rootMargin: '0px 0px -10% 0px' },
+        { rootMargin: '0px 0px -12% 0px' },
       );
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
     </script>

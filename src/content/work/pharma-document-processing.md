@@ -1,5 +1,9 @@
 ---
 title: Document intelligence for pharmaceutical supply chains
+short: 'Document intelligence for pharma'
+line: 'OCR, retrieval and classification for vendor files, then a resolver that settles ambiguous dates.'
+plate: ../../assets/art/plate-pharma.jpg
+plateAlt: 'An etching of pharmaceutical notices on a desk under a magnifying glass, with medicine bottles and a stamp.'
 summary: An OCR, retrieval, and classification pipeline for pharmaceutical vendor files, benchmarked across OCR engines, LLMs, and chunking strategies, with a public continuation that settles ambiguous dates from evidence in the same recall notice.
 org: Pfizer
 role: AI Engineer Apprentice

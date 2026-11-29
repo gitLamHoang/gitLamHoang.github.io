@@ -1,193 +1,143 @@
 ---
-// The close of every page: the final call to action (the same two actions as the top), the contact
-// details, then a short footer with the legal-name and quote credits.
+// The close: columns of ways in above, the Dish in the foothills, and the name engraved beneath,
+// as the hero's plate and title line return at the end of the page.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import dish from '../assets/art/dish.jpg';
 import Epigraph from './Epigraph.astro';
-import Icon from './Icon.astro';
-import Skyline from './Skyline.astro';
 import { contact, person } from '../data/profile';
 
-const built = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' });
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
-const source = 'https://github.com/gitLamHoang/gitLamHoang.github.io';
 ---
 
-<footer class="site-footer wrap" id="contact">
-  <section class="panel close-cta" aria-labelledby="contact-title" data-reveal>
-    <div class="ask">
-      <h2 id="contact-title" class="heading-2">Get in touch</h2>
-      <p class="title-2 text-2">Questions about the work, or a role in robotics or AI? Email me.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href={contact.resume} download="Harvey_Phan_Resume.pdf"><Icon name="download" />Download resume</a>
-        <a class="write" href={`mailto:${contact.email}`}>or email me</a>
-      </div>
-      <Epigraph quote="footer" />
+<footer class="site-foot" aria-labelledby="foot-title">
+  <h2 id="foot-title" class="sr-only">Contact and links</h2>
+  <div class="cols">
+    <div class="col">
+      <p class="first">Contact</p>
+      <ul>
+        <li><a class="ul-link" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a class="ul-link" href={contact.phoneHref}>{contact.phone}</a></li>
+        <li>{contact.location}</li>
+      </ul>
     </div>
-    <dl class="contact">
-      <div><dt class="title-4 text-2"><Icon name="envelope" />Email</dt><dd><a class="body-2" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-      <div><dt class="title-4 text-2"><Icon name="phone" />Phone</dt><dd><a class="body-2" href={contact.phoneHref}>{contact.phone}</a></dd></div>
-      <div><dt class="title-4 text-2"><Icon name="mapPin" />Based in</dt><dd class="body-2">{contact.location}</dd></div>
-      <div><dt class="title-4 text-2"><Icon name="linkedin" />LinkedIn</dt><dd><a class="body-2" href={contact.linkedin}>linkedin.com/in/phanhlam</a></dd></div>
-      <div><dt class="title-4 text-2"><Icon name="github" />GitHub</dt><dd><a class="body-2" href={contact.github}>github.com/gitLamHoang</a></dd></div>
-    </dl>
-  </section>
-
-  <Skyline />
-
-  <div class="base">
-    <div class="fine caption-2 text-2">
-      <p>Legal name: {person.legalName}. Papers are listed under the published author name.</p>
-      <p>Quotes are Harvey Specter's, from <cite>Suits</cite> (USA Network). This site is not affiliated with the show.</p>
-      <p>Built with Astro, a MuJoCo replay of a recorded HARP run, and KaTeX. Every number traces to a source. <a href={source}>Source on GitHub</a>. Updated {built}.</p>
+    <div class="col">
+      <p class="first">Work</p>
+      <ul>
+        {work.map((w) => <li><a class="ul-link" href={`/work/${w.id}/`}>{w.data.short}</a></li>)}
+      </ul>
     </div>
-    <nav class="paths title-4" aria-label="Footer">
-      <a href="/#work">Projects</a>
-      <a href="/#research">Research</a>
-      <a href="/lab/">Crowd lab</a>
-      <a href={contact.resume} download="Harvey_Phan_Resume.pdf">Resume</a>
-    </nav>
-    <p class="caption-2 text-3 year">{person.siteTitle}, {year}</p>
+    <div class="col">
+      <p class="first">Elsewhere</p>
+      <ul>
+        <li><a class="ul-link" href={contact.linkedin}>LinkedIn</a></li>
+        <li><a class="ul-link" href={contact.github}>GitHub</a></li>
+        <li><a class="ul-link" href={contact.resume} download>Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <Epigraph quote="footer" class="col foot-quote" />
+  </div>
+
+  <div class="foot-art" aria-hidden="true">
+    <Image src={dish} alt="" widths={[960, 1536]} sizes="100vw" />
+  </div>
+
+  <p class="wordmark" aria-hidden="true"><span>Harvey</span><span>Phan</span></p>
+  <div class="legal t-small">
+    <p>&copy; {year} {person.name} ({person.legalName})</p>
+    <a class="ul-link" href="#main">Back to top</a>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    padding-top: var(--space-900);
-    padding-bottom: 0;
+  .site-foot {
+    margin: var(--section) var(--edge) var(--edge);
+    padding: clamp(32px, 3.4vw, 52px) var(--gut) 20px;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    overflow: hidden;
   }
 
-  /* The skyline and the base band run edge to edge, past the page's own width. */
-  .site-footer :global(.skyline) {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-  }
-
-  .close-cta {
+  .cols {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-400);
-    padding-top: var(--space-400);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px var(--col-gap);
+    font-size: 15px;
+    line-height: 1.5;
   }
 
-  .ask {
+  .first {
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .col ul {
     display: grid;
-    align-content: start;
-    gap: var(--space-300);
+    gap: 6px;
+    color: var(--muted);
   }
 
-  .cta {
+  .col a {
+    color: inherit;
+  }
+
+  .col a:hover {
+    color: var(--ink);
+  }
+
+  .site-foot :global(.foot-quote) {
+    justify-self: end;
+  }
+
+  /* The Dish runs edge to edge of the card, its sky fading into the paper. */
+  .foot-art {
+    margin: clamp(24px, 3vw, 48px) calc(-1 * var(--gut)) 0;
+    height: clamp(260px, 42vw, 620px);
+  }
+
+  .foot-art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 78%;
+  }
+
+  .wordmark {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-100) var(--space-300);
+    justify-content: space-between;
+    gap: 0.22em;
+    margin-top: clamp(14px, 1.6vw, 26px);
+    font-size: calc((100vw - 2 * var(--margin)) * 0.1822);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    padding-bottom: 0.16em;
   }
 
-  .write {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--text);
-    font-family: var(--font-serif);
-  }
-
-  .contact {
-    display: grid;
-    align-content: center;
-    gap: var(--space-75);
-    margin: 0;
-    padding: 0;
-  }
-
-
-  .contact div {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: var(--space-100);
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .contact dt {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-75);
-  }
-
-  .contact dt :global(.icon) {
-    width: 16px;
-    height: 16px;
-  }
-
-  .contact dd {
-    overflow-wrap: anywhere;
-  }
-
-  .contact a {
-    text-decoration: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .contact a:hover {
-      text-decoration: underline;
-    }
-  }
-
-  .base {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-300) var(--space-600);
-    margin-left: calc(50% - 50vw);
-    width: 100vw;
-    padding: var(--space-400) max(var(--gutter), calc(50vw - var(--page-max) / 2)) 0;
-    background: #08112b;
-  }
-
-  .fine {
-    display: grid;
-    gap: var(--space-50);
-    max-width: 68ch;
-  }
-
-  .paths {
+  .legal {
     display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    gap: var(--space-50) var(--space-300);
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--muted);
   }
 
-  .paths a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    color: var(--text-2);
-    transition: color var(--dur-fade) var(--ease);
+  .legal a {
+    color: var(--ink);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .paths a:hover {
-      color: var(--text);
-    }
-  }
-
-  .year {
-    grid-column: 1 / -1;
-    padding-bottom: var(--space-400);
-  }
-
-  @media (max-width: 900px) {
-    .close-cta,
-    .base {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
     }
 
-    .ask {
-      padding: 0;
+    .site-foot :global(.foot-quote) {
+      justify-self: start;
     }
 
-    .contact div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      padding-block: var(--space-50);
+    .wordmark {
+      font-size: calc((100vw - 2 * var(--margin)) * 0.1822);
     }
   }
 </style>

@@ -1,312 +1,214 @@
 ---
-name: Harvey's Hub
-description: Harvey Phan's robotics and AI portfolio, a case file of work shown running beside its claim, measured result, and limit.
+name: Harvey Phan
+description: Harvey Phan's robotics and AI portfolio, printed in one cobalt ink on cream paper like an antique copperplate etching.
 colors:
-  ground: "#000000"
-  surface-1: "#181818"
-  surface-2: "#1f1f1f"
-  surface-3: "#272727"
-  surface-4: "#313131"
-  border: "#272727"
-  border-strong: "#313131"
-  text: "#ffffff"
-  text-2: "#9b9b9b"
-  text-3: "#8a8a8a"
-  accent: "#e5c04a"
-  accent-ink: "#000000"
+  ground: "#f7f2e7"
+  paper: "#f2e9d5"
+  paper-deep: "#ebe0c8"
+  ink: "#1b2b50"
+  muted: "#45557a"
+  accent: "#24418c"
+  accent-press: "#1c3473"
+  border: "#d9cdb3"
 typography:
-  heading-1:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "3.75rem"
-    fontWeight: 600
-    lineHeight: "3.75rem"
+  display:
+    fontFamily: "Instrument Sans Variable, Instrument Sans, system-ui, sans-serif"
+    fontSize: "calc((100vw - 2 * (12px + clamp(20px, 2.6vw, 40px))) * 0.1822)"
+    fontWeight: 500
+    lineHeight: 0.8
+    letterSpacing: "-0.045em"
+  headline:
+    fontFamily: "Instrument Sans Variable, Instrument Sans, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 1.3rem + 3vw, 4.25rem)"
+    fontWeight: 500
+    lineHeight: 1
     letterSpacing: "-0.035em"
-  heading-2:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 600
-    lineHeight: "3rem"
-    letterSpacing: "-0.03em"
-  heading-3:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 600
-    lineHeight: "2.5rem"
-    letterSpacing: "-0.025em"
-  heading-5:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 600
-    lineHeight: "2rem"
-    letterSpacing: "-0.015em"
-  heading-6:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: "1.75rem"
-    letterSpacing: "-0.01em"
-  title-1:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 500
-    lineHeight: "1.75rem"
-    letterSpacing: "-0.01em"
-  title-2:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 500
-    lineHeight: "1.75rem"
-  title-4:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 500
-    lineHeight: "1.25rem"
-  body-2:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 500
-    lineHeight: "1.5rem"
-  body-3:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1rem"
+  title:
+    fontFamily: "Instrument Sans Variable, Instrument Sans, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)"
     fontWeight: 400
-    lineHeight: "1.5rem"
-  body-6:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
+    lineHeight: 1.35
+    letterSpacing: "-0.012em"
+  body:
+    fontFamily: "Instrument Sans Variable, Instrument Sans, system-ui, sans-serif"
+    fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.125rem)"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Instrument Sans Variable, Instrument Sans, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: "1.25rem"
-  button-md:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 600
-    lineHeight: "1.5rem"
-  caption-2:
-    fontFamily: "Geist Variable, Geist, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: "1.25rem"
+    lineHeight: 1.5
 rounded:
-  md: "6px"
-  lg: "8px"
-  xl: "12px"
-  2xl: "16px"
-  3xl: "24px"
-  full: "9999px"
+  md: "10px"
+  lg: "16px"
+  card: "28px"
+  full: "999px"
 spacing:
-  space-25: "2px"
-  space-50: "4px"
-  space-75: "8px"
-  space-100: "12px"
-  space-200: "16px"
-  space-300: "24px"
-  space-400: "32px"
-  space-500: "40px"
-  space-600: "48px"
-  space-700: "64px"
-  space-800: "80px"
-  space-900: "96px"
+  edge: "12px"
+  gut: "clamp(20px, 2.6vw, 40px)"
+  margin: "calc(12px + clamp(20px, 2.6vw, 40px))"
+  col-gap: "clamp(16px, 1.8vw, 28px)"
+  section: "clamp(112px, 13vw, 208px)"
 components:
   button-primary:
-    backgroundColor: "{colors.text}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.ground}"
-    typography: "{typography.button-md}"
-    rounded: "{rounded.xl}"
-    padding: "8px 12px"
-    height: "44px"
-  button-secondary:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.text}"
-    typography: "{typography.button-md}"
-    rounded: "{rounded.xl}"
-    padding: "8px 12px"
-    height: "44px"
-  button-secondary-hover:
-    backgroundColor: "{colors.surface-3}"
-  button-small:
-    backgroundColor: "{colors.surface-2}"
-    textColor: "{colors.text}"
+    typography: "{typography.label}"
     rounded: "{rounded.full}"
-    padding: "4px 12px"
-    height: "36px"
-  panel:
-    backgroundColor: "{colors.surface-1}"
-    rounded: "{rounded.2xl}"
-    padding: "8px"
-  panel-inset:
-    backgroundColor: "{colors.surface-2}"
+    padding: "0 22px"
+    height: "46px"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-press}"
+  card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+  pager-link:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "16px"
+  pager-link-hover:
+    backgroundColor: "{colors.paper-deep}"
+  menu-sheet:
+    backgroundColor: "{colors.paper-deep}"
     rounded: "{rounded.lg}"
-    padding: "24px"
-  tab-track:
-    backgroundColor: "{colors.surface-2}"
-    rounded: "{rounded.xl}"
-    padding: "4px"
-  tab:
-    backgroundColor: "transparent"
-    textColor: "{colors.text-2}"
-    typography: "{typography.title-4}"
-    rounded: "{rounded.lg}"
-    padding: "8px 16px"
-    height: "40px"
-  tab-selected:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.ground}"
-  nav-pill:
-    backgroundColor: "{colors.surface-1}"
-    rounded: "{rounded.full}"
-    padding: "4px 4px 4px 16px"
-  nav-link:
-    textColor: "{colors.text-2}"
-    rounded: "{rounded.full}"
-    padding: "8px 12px"
-    height: "36px"
-  nav-link-current:
-    backgroundColor: "{colors.surface-3}"
-    textColor: "{colors.text}"
+    padding: "10px"
+  menu-item:
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "12px 14px"
+  menu-item-hover:
+    backgroundColor: "{colors.ground}"
 ---
 
-# Design System: Harvey's Hub
+# Design System: Harvey Phan
 
 ## Overview
 
-**Creative North Star: "The Case File"**
+**Creative North Star: "The Copperplate Print"**
 
-The site is a case file opened on black: flat dark surfaces stacked in a fixed order, each holding evidence, and one gold mark reserved for numbers that came out of a measurement. The world is elayadesign's landing-page-design system (Part B), pinned by the owner on 2026-11-03 and run under impeccable's process. It is Geist alone, named text styles on the Tailwind scale, spacing from a fixed 2 to 96 px token set, Tailwind radii with nested-radius math, full 1px borders, a floating blurred pill nav, and a white to grey gradient on each page's top heading.
+The site is an antique topographical etching: cream paper, one cobalt ink, and engraved plates of Stanford and of each project. Everything a visitor reads or sees is printed in that ink. The hero is a paper card holding an etching of the Main Quad, a sentence and the one action set in its sky, and the name "Harvey Phan" engraved across the paper beneath it margin to margin, like the title line of a print. The footer returns the same composition with the Dish in the foothills and the name engraved again.
 
-Density is calm and wide: a 1312 px page, 96 px between sections, and panels that hold content with an 8 px shell so media sits inside with the nested radius. Motion is weighted and decelerating (`cubic-bezier(0.22, 1, 0.36, 1)`): content rises 32 px and fades in once, tabs cross-fade with an 8 px rise, and the tagline lights word by word. Everything honours `prefers-reduced-motion`.
+Density is wide and quiet: a 12-column grid inside one pair of outer margins, large section gaps, and plates scattered at their own widths and sides with empty paper around them. Depth is tone, never shadow: the page is the ground, cards and plates sit a step deeper on paper, the menu floats a step deeper still. Photographs are printed in the ink through a shared duotone filter so nothing on the page breaks the one-ink rule.
 
-The site is dark only. Print is the one exception: the print stylesheet turns the page into a clean black-on-white CV. Rejected worlds (the IBM Carbon "report and instrument" pass and the "launch film" graphite cinema pass) are not to return.
+The site is light only. Print turns it into a clean black-on-white CV. The direction comes from Harvey's reference, an engraved cobalt-on-cream footer (2026-11-28); the dark night poster, elaya, launch film and open-design systems are retired and do not return.
 
 **Key Characteristics:**
-- Flat black ground (#000000) with three stepped surfaces and full 1px borders; no shadows.
-- One face, Geist, used only through named text styles.
-- Spacing only from the 2 to 96 px token set.
-- Gold appears only on measured figures, and every figure sits beside its limit.
-- Floating blurred pill nav; panels nested at 16 px outside, 8 px inside.
+- Light only: one ground, one ink, one accent used on the action.
+- One face, Instrument Sans, at five sizes; the name is the one display size, fitted margin to margin.
+- AI-generated cobalt-on-cream copperplate etchings as the art: the Quad hero, the Dish footer, one plate per project.
+- Cards are paper at a 28px radius; plates and photographs are square-cornered.
+- Flat: no gradients, shadows, glass, pill badges, eyebrow labels, monospace, or hairline rules.
 
 ## Colors
 
-A black ground with grey steps for surfaces, white and two greys for text, and a single gold that means "this was measured".
+Cream paper in three tones, one deep cobalt ink with a quieter muted step, and one brighter cobalt reserved for the action.
 
 ### Primary
-- **Measured Gold** (`accent`): the value of an evaluated result, and nothing else. It colours the case-file stat, the write-up stat, and inline `mark` highlights of a measured number inside running text. Text on a gold fill uses Accent Ink (`accent-ink`, black).
+- **Action Cobalt** (`accent`): the fill of the one action per group (Download resume, Resume, Back to the start), the focus outline, and the user's own waypoint ring on the hero lawn. Pressed and hovered it deepens to **Pressed Cobalt** (`accent-press`). Text on it is the ground colour.
 
 ### Neutral
-- **Ground Black** (`ground`): the page, and the text colour on white fills (primary button, selected tab, selection).
-- **Panel Grey** (`surface-1`): every panel, the nav pill (at 72% opacity behind a blur), and image frames.
-- **Inset Grey** (`surface-2`): insets inside a panel, the tab track, secondary buttons, and media wells.
-- **Hover Grey** (`surface-3`): hover fill for buttons, tabs, and nav links; the current nav link; inline code. Also the default border colour (`border`).
-- **Strong Edge** (`surface-4` / `border-strong`): button borders and the scrollbar thumb.
-- **White** (`text`): headings, body copy, focus outlines, primary fills.
-- **Quiet Grey** (`text-2`): subheadings, labels (Claim, Limit, The question), meta lines, captions, idle nav links and tabs.
-- **Faint Grey** (`text-3`): rare tertiary text; kept at 5:1 or better on black.
+- **Cream Ground** (`ground`): the page itself, text on the action fill, the menu item hover, and the selection text.
+- **Plate Paper** (`paper`): every card (hero, write-up head, footer, pager links) and the well behind plates and photographs. Also the highlight end of the duotone filter.
+- **Deep Paper** (`paper-deep`): one tone step down, for the floating menu sheet and the pager link hover.
+- **Cobalt Ink** (`ink`): all text, the H mark, the G1's route and waypoint rings, the selection fill, and the shadow end of the duotone filter. The G1 sprite is recoloured to this ink.
+- **Muted Ink** (`muted`): captions, dates, meta labels, the hero hint, footer link lists, and quote attributions.
+- **Paper Edge** (`border`): the one edge colour, used only where a data table in a write-up needs row separation and in the command palette.
 
 ### Named Rules
-**The Measured Gold Rule.** Gold (#E5C04A) marks only a number that came out of an evaluation. Not links, not icons, not headings, not decoration, not hover states.
+**The One Ink Rule.** Everything on the page is printed in cobalt on cream. Photographs and the certificate go through the duotone filter (shadows Cobalt Ink, highlights Plate Paper); people photos may restore their colour on hover, nothing else may.
 
-**The Number With Its Limit Rule.** A measured figure never appears without its limit in the same view (PRODUCT.md principle 1). On the home page every case-file tab's limit ends above 900 px.
+**The Action Rule.** Action Cobalt marks the action and the focus ring, not headings, links in text, or decoration. Text links stay in the ink and ink in an underline on hover.
 
-**The Dark Only Rule.** There is one theme, dark. Do not add a light theme or a theme toggle; only print flips to black on white.
+**The Light Only Rule.** There is one theme. No dark theme, no toggle; only print flips to black on white.
 
 ## Typography
 
-**Display Font:** Geist Variable (with Geist, system-ui, sans-serif)
-**Body Font:** Geist Variable
-**Label/Mono Font:** Geist, with `tabular-nums` for figures. Inline `code` is the one place a monospace stack appears.
+**Display Font:** Instrument Sans Variable (with Instrument Sans, system-ui, sans-serif)
+**Body Font:** Instrument Sans Variable
 
-**Character:** One neutral, precise grotesque carries everything; hierarchy comes from size, weight (400, 500, 600), negative tracking on headings, and the white to grey colour step, never from a second family.
+**Character:** One open, slightly engraved-feeling grotesque carries everything. Hierarchy comes from size and a 400/500/600 weight step with negative tracking on the large sizes, never from a second family, italics, or capitals.
 
 ### Hierarchy
-- **Heading 1** (600, 3.75rem / 3.75rem, -0.035em; 2.25rem / 2.5rem under 768 px): the home hero heading, two lines, in the text gradient.
-- **Heading 2** (600, 3rem / 3rem, -0.03em; 1.875rem under 768 px): section titles and the top heading of write-ups, lab, and 404 (in the gradient there).
-- **Heading 3** (600, 2.25rem / 2.5rem): the gold case-file stat.
-- **Heading 5 / 6** (600, 1.5rem and 1.25rem): panel and project titles; organisation names in experience.
-- **Title 1 / 2** (500, 1.25rem and 1.125rem): hero subheading, section ledes, the organisations row.
-- **Title 4** (500, 0.875rem / 1.25rem): tabs and field labels (Claim, Limit, The question), set in Quiet Grey.
-- **Body 3** (400, 1rem / 1.5rem): running text, held to a 36rem measure (about 75 characters).
-- **Body 6 / Caption 2** (400, 0.875rem / 1.25rem): bylines, dates, meta, captions, held to 30rem.
-- **Button md / sm** (600, 1rem and 0.875rem).
+- **Display** (500, fitted to the measure, 0.8, -0.045em): the name "Harvey Phan" only, under the hero plate and in the footer. Its size is computed so the two words run from margin to margin on one line (two stacked lines on phones).
+- **Headline** (500, `headline`, 1, -0.035em): section titles and the top heading of write-ups and the 404.
+- **Title** (400 to 500, `title`, 1.35, -0.012em): the hero sentence, project titles, summaries, sub-heads in write-ups, the Specter quotes.
+- **Body** (400, `body`, 1.55): running text, held to about 58 to 68ch.
+- **Label** (400 to 600, 0.875rem, 1.5): dates, meta terms, captions, hints, button labels; Muted Ink when secondary. Figures take tabular numerals.
 
 ### Named Rules
-**The Named Style Rule.** Text is set only through the named styles (heading-1 to heading-6, title-1 to title-5, body-1 to body-6, button-lg/md/sm, caption-1 to caption-5). No ad hoc sizes.
+**The Five Sizes Rule.** Text is set at five sizes: the fitted name, headline, title, body, label. A new surface picks one of them.
 
-**The Upright Rule.** Nothing is italic. `em`, `i`, and `cite` render upright, including the Specter quotes.
+**The Monument Rule.** The name is the only display type. It is fitted margin to margin, never set at a fixed size, and appears under the hero plate and in the footer, nowhere else.
 
-**The Copy Is Harvey's Rule.** Dates are written like LinkedIn ("Jun 2026 - Sep 2026"), and project titles are set exactly as Harvey wrote them. The system does not restyle or rewrite either.
+**The Upright Rule.** Nothing is italic and nothing is set in capitals; `cite` renders upright.
 
 ## Layout
 
-A centred container of 1312 px plus gutters (24 px, 48 px from 768 px). Sections are separated by 96 px (64 px on phones). Section heads are a two-column grid: a 680 px title and lede block on the left, a 22rem epigraph on the right, collapsing to one column under 900 px. The hero follows the same pattern: 680 px heading and subheading left, actions and epigraph right, aligned to the bottom.
+One pair of outer margins: cards sit 12px (`edge`) from the viewport, and content inside them and on the page aligns to `margin` (`edge` plus a fluid `gut`). Content uses a 12-column grid with a fluid `col-gap`; sections are separated by `section`, and a section title sits 48 to 96px above its content.
 
-The case file is the signature layout: one panel with a bar (title, tabs, hint) and a two-column body, media left and facts right, stacking under 1000 px. Experience is two panels side by side (Now, Before); research pairs a wide panel with two smaller ones on a 5:7 then 1:1 grid; education is 7:5. People are three staggered portraits (offsets of 0, 80, and 32 px) that stack under 700 px.
-
-**The Fixed Spacing Rule.** Every margin, padding, and gap comes from the 2 to 96 px tokens (2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96). No values between steps.
-
-Touch targets are at least 44 px (36 px for small pills inside the nav and replay, which sit inside larger hit areas). No horizontal scroll at 320 px.
+The home work list is a scatter: plates alternate left (6 columns, 3:2), right (4 columns, 4:5, dropped to start below the left plate), and inset (7 columns, 16:9), with large row gaps. People are placed in staggered pairs. Write-ups open with a paper sheet split 42:58 (text left, plate filling the right), then a 3-column side rail against a 7-column text column. Everything collapses to one column at 860px; the hero's plate crops toward the tower and church and the sentence moves below it.
 
 ## Elevation & Depth
 
-Flat. Depth comes from tonal steps (black ground, then Panel Grey, then Inset Grey) and from full 1px borders, not from shadows. The only translucency is the nav: the pill at 72% Panel Grey and the phone menu at 90% black, both behind a backdrop blur (16 px with 140% saturation on the pill, 24 px on the menu). The replay readout sits on 78% black over the video.
+Flat. There are no shadows, no gradients, no blur. Depth is a tone step: Cream Ground, then Plate Paper for cards and plate wells, then Deep Paper for the floating menu sheet and hovered pager links. The hero etching fades into the paper by its own art, not by a gradient overlay.
 
-**The Tonal Step Rule.** To lift something, move it one surface step up and give it a full border. Never add a drop shadow.
-
-**The Blur Order Rule.** Write `-webkit-backdrop-filter` first and the unprefixed `backdrop-filter` after it; the production minifier drops the unprefixed one otherwise. Do not give the nav its own view-transition name, or the blur stops seeing the page.
+**The Tone Step Rule.** To lift something, move it one paper tone deeper. Never add a shadow, border, or blur.
 
 ## Shapes
 
-Tailwind radii with nested-radius math: an outer panel at 16 px with an 8 px shell padding holds insets and media at 8 px, so the inner corner equals the outer minus the gap. Buttons and the tab track are 12 px, tabs inside the track 8 px, and the nav pill, nav links, and small buttons are fully round. Focus outlines take 6 px. Every container has a full 1px border on all four sides.
+Two corner languages. Containers made of paper (the hero card, write-up head sheet, footer card, pager links) take a generous 28px radius (`card`). Plates and photographs are square-cornered, cut like printed plates, and clip their image. Actions (buttons, the search button, the skip link) are fully round; the menu sheet is 16px with 10px items inside it. The H mark is an ink square with rounded corners.
 
-**The Nested Radius Rule.** Inner radius = outer radius minus padding: 16 px panel, 8 px padding, 8 px inner. The method inset nested in the research panel is sanctioned by the pin and follows the same math.
+**The Plate Edge Rule.** A plate or photograph has square corners and no frame; only paper cards are rounded.
 
 ## Components
 
 ### Buttons
-Solid, quiet, and compact.
-- **Shape:** gently rounded (12 px), 44 px minimum height, 8 by 12 px padding, 8 px gap to an 18 px icon.
-- **Primary:** white fill, black text, white border. Hover lightens to #e6e6e6. One per group (Download resume).
-- **Secondary:** Inset Grey fill, Strong Edge border, white text. Hover moves to Hover Grey and rises 1 px.
-- **Press:** scales to 0.98. Pressed toggles (`aria-pressed`) take the primary white fill. Disabled drops to 45% opacity.
-- **Small:** a fully round pill, 36 px high, 0.875rem text; used for the replay toggle and in-panel controls.
+Solid, compact, cobalt.
+- **Shape:** fully round (`full`), 46px minimum height (42px in the bar), 22px side padding, 10px gap to a 16px icon.
+- **Primary:** Action Cobalt fill, Cream Ground label at the label size, weight 500.
+- **Hover / Press:** deepens to Pressed Cobalt; presses to 0.97 scale.
+- **Text link:** ink text, weight 500, 44px tall, with an arrow that leans forward on hover. Links inside text and lists ink in a 1.5px underline on hover.
 
 ### Cards / Containers
-- **Corner Style:** 16 px panel, 8 px inset.
-- **Background:** Panel Grey, insets Inset Grey.
+- **Corner Style:** 28px.
+- **Background:** Plate Paper; Deep Paper on hover for pager links.
 - **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** full 1px in `border`.
-- **Internal Padding:** 8 px shell when the panel wraps media; 24 to 32 px when it wraps text.
+- **Border:** none.
+- **Internal Padding:** `gut` on the hero, sheet, and footer; 16px on pager links.
 
 ### Navigation
-A floating pill fixed 16 px from the top, centred: brand name, links, a palette search icon, and a small Resume button. Links are Quiet Grey on transparent; the current page and hover take Hover Grey with white text. Under 768 px the pill stretches full width and a two-line toggle turns into a cross; the full-screen menu fades its items up 24 px with a 60 ms stagger.
+A plain bar: the H mark, four section links with ink-in underlines, a round search button, and the Resume button. On the home page it rides inside the hero card over the plate's sky. Under 860px the links and search hide and a Menu disclosure opens a Deep Paper sheet that floats on its tone step and fades in.
 
-### Case File (signature)
-One panel, a segmented tab per project. The tab track is Inset Grey at 12 px with a 4 px pad; the selected tab is white with black text. Each tab shows the work running (the HARP replay or a project screenshot on a white well) beside the title, a meta line, the gold stat, Claim, Limit, and links. Arrow, Home, and End keys move between tabs, and `#work-<slug>` opens one. Without script every project shows, stacked. In print every tab prints.
+### Plates
+Square-cornered etchings on a Plate Paper well, linked to their write-up. On hover the plate scales slowly (to about 1.035 over 1.1s).
 
-### Replay with readout
-The HARP video in an 8 px frame (16:9, 4:5 under 700 px), with a readout panel top right: 78% black, 12 px radius, right-aligned figures in tabular numerals, and a small pause pill. On phones the figures hide and only the toggle stays.
+### The Walking G1 (signature)
+On the hero lawn the G1 sprite walks HARP's waypoint model (`src/lib/route-model.ts`) along a dotted ink route between three faint ink rings; the next ring brightens. Click or tap the lawn to give it a new waypoint, marked by an Action Cobalt ring that drops in. Under reduced motion it jumps to the waypoint instead of walking.
 
-### Tagline reveal
-One sentence at 680 px, its words dimmed to 28% white and lit to white one by one as it scrolls in.
-
-### Closing call to action
-A 7:5 panel: the ask with Download resume and Email me on the left, a contact list (Phosphor icon, label, value) on the right; fine print and footer links below.
-
-### Icons
-Phosphor, regular weight, inlined as SVG so every icon shares one stroke: 18 px in buttons and the nav, 16 px in link rows and the contact list.
+### Motion
+One weighted ease (`cubic-bezier(0.22, 1, 0.36, 1)`). On load the name rises line by line through a mask and the hero sentence follows; sections rise 24px and fade in once, their parts staggered 80ms; plates scale slowly on hover; pages cross-fade by view transition. Reduced motion drops all travel and the view transition.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set every page's top heading in the white to grey text gradient (#ffffff to #9b9b9b, left to right); that heading is the only gradient on the site.
-- **Do** keep gold (#E5C04A) for measured figures, and place each figure's limit in the same view.
-- **Do** take every space from the 2 to 96 px tokens and every radius from the Tailwind set, with inner radius = outer minus padding.
-- **Do** set figures in tabular numerals.
-- **Do** write dates like LinkedIn ("Jun 2026 - Sep 2026") and keep project titles as written.
-- **Do** reveal content once, rising 32 px over 700 ms on the weighted ease, and drop the movement under reduced motion.
+- **Do** print every photograph and document scan in the ink through the duotone filter.
+- **Do** keep Action Cobalt for the action and the focus ring; one primary button per group.
+- **Do** set text at the five sizes only, and fit the name margin to margin.
+- **Do** put paper cards at 28px and leave plates and photographs square.
+- **Do** lift with a paper tone step.
+- **Do** drop travel under reduced motion.
 
 ### Don't:
-- **Don't** add a second typeface, italics, or sizes outside the named styles.
-- **Don't** add drop shadows; lift with a surface step and a border.
-- **Don't** use gold on links, icons, headings, hovers, carets, or decoration.
-- **Don't** add a light theme or a theme toggle.
-- **Don't** put a gradient anywhere but the top heading's text: no gradient fills, borders, or backgrounds.
-- **Don't** add eyebrows or kicker labels above headings.
+- **Don't** add gradients, shadows, glass or blur, pill badges, eyebrow or kicker labels, monospace, or hairline rules.
+- **Don't** add a second typeface, italics, or capitals.
+- **Don't** add a dark theme or a theme toggle.
+- **Don't** bring back the night poster, elaya, launch film, or open-design systems.
+
+## Decisions
+
+- 2026-11-28: direction taken from Harvey's reference, an engraved cobalt-on-cream footer. Light only, cream paper and cobalt ink.
+- 2026-11-28: the dark night poster, elaya (Geist, black, gold), launch film, and open-design systems are retired.

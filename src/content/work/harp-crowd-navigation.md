@@ -1,5 +1,9 @@
 ---
 title: Predictive crowd navigation for a humanoid robot
+short: 'Crowd navigation for a humanoid'
+line: 'A game-theoretic planner that steers HARP''s Unitree G1 through people, five times a second.'
+plate: ../../assets/art/plate-harp.jpg
+plateAlt: 'An etching of a small humanoid robot walking a dotted waypoint path through students under sandstone arcades.'
 summary: A LiDAR-to-velocity avoidance layer for HARP's walking Unitree G1, with tracking, crowd forecasting, and a game-theoretic planner that steers through people in simulation.
 org: HARP, Stanford Student Robotics
 role: Software Engineer Lead, Human Perception & Social Interaction Team
@@ -49,7 +53,10 @@ links:
     href: https://github.com/Humanoid-Athletic-Robotics-Project-HARP/social-interaction/pull/6
   - label: 'PR #7: input gating and failure handling'
     href: https://github.com/Humanoid-Athletic-Robotics-Project-HARP/social-interaction/pull/7
-showcase: harp
+figure:
+  src: ../../assets/harp/film-poster.jpg
+  alt: A native MuJoCo Unitree G1 walking among pedestrians inside a building, replayed from a recorded HARP run.
+  caption: A frame from a recorded HARP run, replayed in MuJoCo. A native Unitree G1 on HARP's GR00T walking policy, steered by the earlier sampling planner through a building with moving pedestrians, recorded on Nov 1 before the rework.
 sources:
   - HARP branch lam/predictive-avoidance at 3a87d78 (context/predictive-avoidance.md, harp/game_planner.py; commits a3a444c, b4ae890, 40f5d0a, 586c0ae, 3a87d78)
   - 'Local HARP runs, Nov 3: oneshot37 (four held-out worlds committed in 48d8ab7, game core vs sampling MPC), ab46 and ab47 (newest suite, commit 7ce8c00), each summary.json; .design-loop/harp-status-2026-11-03.md re-derives every tally'

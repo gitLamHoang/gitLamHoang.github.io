@@ -5,13 +5,16 @@
 export const person = {
   name: 'Harvey Phan',
   legalName: 'Phan Hoang Lam',
-  siteTitle: "Harvey's Hub",
-  statement: "I build navigation and control software for humanoid robots, and I measure what it can't do yet.",
+  siteTitle: 'Harvey Phan',
+  statement: 'I build perception, planning and learning for humanoid robots.',
+  lede: 'Computer science at Stanford. I build perception, planning and learning for humanoid robots, now at HARP and the Stanford Movement Lab.',
+  about:
+    "I study computer science at Stanford, class of 2030. I lead navigation for HARP's Human Perception and Social Interaction Team on the Unitree G1, work on reinforcement learning and diffusion at the Stanford Movement Lab, and write estimation and control for Stanford AUV. Before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
   intro:
     'CS at Stanford. Software Engineer Lead for the Human Perception & Social Interaction Team at HARP, Stanford Student Robotics, and software engineer at POSH (YC W22) and Stanford AUV.',
   now: "Now: game-theoretic crowd navigation for HARP's Unitree G1",
   description:
-    'Harvey Phan, Stanford CS: predictive crowd navigation for humanoid robots, applied machine learning, and mathematical research, each shown with its measured result and its main limit.',
+    'Harvey Phan, Stanford computer science: perception, planning and learning for humanoid robots, at HARP and the Stanford Movement Lab.',
 };
 
 export const contact = {
@@ -44,12 +47,23 @@ export interface Role {
   context?: string;
   title: string;
   detail?: string;
+  /** Who guides the work, shown as "Mentored by". */
+  mentor?: string;
+  /** What the work is on, shown as "Working on". */
+  focus?: string;
   dates: string;
   /** Project page slug, when there is one. */
   work?: string;
 }
 
 export const experience: Role[] = [
+  {
+    org: 'Stanford Movement Lab',
+    title: 'Humanoid Robots Researcher',
+    mentor: 'Takara Truong',
+    focus: 'Reinforcement Learning and Diffusion',
+    dates: 'Nov 2026 - Present',
+  },
   {
     org: 'Humanoid Athletic Robotics Project (HARP)',
     context: "Stanford Student Robotics' humanoid program, building on the Unitree G1",

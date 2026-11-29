@@ -1,5 +1,9 @@
 ---
 title: Physics-based EKF and control for an AUV
+short: 'Physics-based EKF for an AUV'
+line: 'A filter and controller built on the underwater equations of motion for Stanford''s eight-thruster sub.'
+plate: ../../assets/art/plate-auv.jpg
+plateAlt: 'An etching of an eight-thruster underwater vehicle hovering in a pool near a gate.'
 summary: A custom extended Kalman filter and model-based control for Stanford RoboSub's eight-thruster AUV, built on the vehicle's underwater equations of motion instead of a constant-velocity guess.
 org: Stanford AUV, Stanford Student Robotics
 role: Software Engineer

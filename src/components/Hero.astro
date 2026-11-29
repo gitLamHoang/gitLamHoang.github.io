@@ -1,0 +1,486 @@
+---
+// The first screen: an etching of the Main Quad as the plate, Harvey's name engraved across the
+// paper beneath it like an antique print's title, and HARP's G1 walking its waypoint route on the
+// lawn. The walk runs the same waypoint model as HARP PRs #2 and #5 (src/lib/route-model.ts).
+import { Image } from 'astro:assets';
+import quad from '../assets/art/quad.jpg';
+import g1 from '../assets/art/g1.png';
+import Icon from './Icon.astro';
+import { contact, person } from '../data/profile';
+---
+
+<section class="hero" aria-labelledby="name">
+  <div class="plate">
+    <div class="scene">
+      <Image
+        src={quad}
+        alt="An etching of Stanford's Main Quad: Memorial Church and the sandstone arcades, palms, Hoover Tower, and the Dish on the foothills."
+        widths={[960, 1536]}
+        sizes="(max-width: 860px) 200vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <svg class="walk" viewBox="0 0 1536 864" preserveAspectRatio="none" data-walk aria-hidden="true">
+        <polyline class="route" data-route points="" />
+        <g data-wps></g>
+        <circle class="user-wp" data-user-wp r="9" cx="-50" cy="-50" />
+        <image class="g1" data-g1 href={g1.src} width="48" height="90" x="-24" y="-87" />
+      </svg>
+      <button type="button" class="lawn" data-lawn aria-label="Send the G1 to a new waypoint on the lawn"></button>
+    </div>
+  </div>
+
+  <div class="intro" data-intro>
+    <p class="lede">{person.lede}</p>
+    <div class="cta">
+      <a class="btn" href={contact.resume} download>Download resume <Icon name="download" /></a>
+      <a class="link" href={`mailto:${contact.email}`}>Email me <Icon name="arrowUpRight" /></a>
+    </div>
+    <p class="hint"><span class="fine">Click</span><span class="coarse">Tap</span> the lawn to give the G1 a new waypoint.</p>
+  </div>
+
+  <h1 class="monument" id="name">
+    <span class="line"><span>Harvey</span></span>
+    <span class="line"><span>Phan</span></span>
+  </h1>
+</section>
+
+<script>
+  import { initialState, run, step, distance, DEFAULT_LIMITS, type Vec } from '../lib/route-model';
+
+  const svg = document.querySelector<SVGSVGElement>('[data-walk]');
+  const lawn = document.querySelector<HTMLButtonElement>('[data-lawn]');
+  if (svg && lawn) {
+    // The model works in meters; the etching is 1536 px wide, so 50 px is one meter on the walkway.
+    const PX = 50;
+    const toM = (p: Vec): Vec => ({ x: p.x / PX, y: p.y / PX });
+    const toPx = (p: Vec): Vec => ({ x: p.x * PX, y: p.y * PX });
+    // The route walks the paved path across the lawn and back: three waypoints, out and home.
+    const base: Vec[] = [
+      { x: 520, y: 737 },
+      { x: 880, y: 718 },
+      { x: 1330, y: 696 },
+      { x: 880, y: 718 },
+    ].map(toM);
+    const limits = { ...DEFAULT_LIMITS, vMax: 0.75, arriveRadius: 0.08 };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const g1 = svg.querySelector<SVGImageElement>('[data-g1]')!;
+    const routeLine = svg.querySelector<SVGPolylineElement>('[data-route]')!;
+    const userWp = svg.querySelector<SVGCircleElement>('[data-user-wp]')!;
+    const wpGroup = svg.querySelector<SVGGElement>('[data-wps]')!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const rings = [0, 1, 2].map((i) => {
+      const c = document.createElementNS(NS, 'circle');
+      const p = toPx(base[i]);
+      c.setAttribute('cx', String(p.x));
+      c.setAttribute('cy', String(p.y));
+      c.setAttribute('r', '8');
+      c.setAttribute('class', 'wp');
+      wpGroup.append(c);
+      return c;
+    });
+
+    let state = run({ ...initialState(base), pos: { ...base[1] }, target: 2 }, base);
+    let detour: Vec | null = null;
+    let facing = 1;
+    let clock = 0;
+
+    // Nearer the viewer, lower on the lawn, the robot is drawn larger.
+    const scaleAt = (y: number) => Math.min(1.5, Math.max(0.75, 1 + (y - 718) / 260));
+
+    const draw = () => {
+      const p = toPx(state.pos);
+      const c = Math.cos(state.heading);
+      if (Math.abs(c) > 0.2) facing = c < 0 ? -1 : 1;
+      const walking = state.v > 0.02;
+      const bob = walking && !reduce ? -Math.abs(Math.sin(clock * 7.2)) * 2.2 * (state.v / limits.vMax) : 0;
+      const s = scaleAt(p.y);
+      g1.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + bob).toFixed(1)}) scale(${(facing * s).toFixed(3)} ${s.toFixed(3)})`);
+
+      // The dotted line runs from the robot through the waypoints still ahead of it.
+      const ahead: Vec[] = [state.pos];
+      if (detour) ahead.push(detour);
+      for (let k = 0; k < 2; k++) ahead.push(base[(state.target + k) % base.length]);
+      routeLine.setAttribute('points', ahead.map(toPx).map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '));
+
+      // base[3] is the middle waypoint again, on the way home.
+      const next = state.target === 3 ? 1 : state.target;
+      rings.forEach((r, i) => r.classList.toggle('is-next', !detour && next === i));
+    };
+
+    const nearestBase = (p: Vec) => {
+      let best = 0;
+      base.forEach((w, i) => {
+        if (distance(p, w) < distance(p, base[best])) best = i;
+      });
+      return best;
+    };
+
+    const tick = (dt: number) => {
+      clock += dt;
+      if (detour) {
+        if (distance(state.pos, detour) <= limits.arriveRadius * 1.5) {
+          detour = null;
+          userWp.classList.remove('is-on');
+          state = { ...state, target: (nearestBase(state.pos) + 1) % base.length };
+        } else {
+          const s = step({ ...state, target: 1 }, [state.pos, detour], Infinity, dt, limits);
+          state = { ...s, target: state.target };
+          return;
+        }
+      }
+      state = step(state, base, Infinity, dt, limits);
+    };
+
+    // A click on the lawn becomes the next waypoint; the keyboard gets a spot chosen on the lawn.
+    const lawnPoint = (x: number, y: number): Vec | null => {
+      const pt = svg.createSVGPoint();
+      pt.x = x;
+      pt.y = y;
+      const m = svg.getScreenCTM();
+      if (!m) return null;
+      const q = pt.matrixTransform(m.inverse());
+      if (q.y < 700 || q.y > 826 || q.x < 380 || q.x > 1500) return null;
+      return { x: q.x, y: q.y };
+    };
+
+    const send = (px: Vec) => {
+      detour = toM(px);
+      userWp.setAttribute('cx', px.x.toFixed(1));
+      userWp.setAttribute('cy', px.y.toFixed(1));
+      userWp.classList.remove('is-on');
+      void userWp.getBoundingClientRect();
+      userWp.classList.add('is-on');
+      if (reduce) {
+        state = { ...state, pos: { ...detour } };
+        detour = null;
+        draw();
+      }
+    };
+
+    lawn.addEventListener('click', (e) => {
+      if (e.detail === 0) {
+        // Keyboard: pick a visible spot on the lawn in front of the arcades.
+        const r = svg.getBoundingClientRect();
+        const spot = lawnPoint(r.left + r.width * (0.4 + Math.random() * 0.4), r.top + r.height * (0.86 + Math.random() * 0.06));
+        if (spot) send(spot);
+        return;
+      }
+      const spot = lawnPoint(e.clientX, e.clientY);
+      if (spot) send(spot);
+    });
+
+    draw();
+    if (!reduce) {
+      let last = 0;
+      let visible = true;
+      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(svg);
+      const frame = (t: number) => {
+        const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+        last = t;
+        if (visible && !document.hidden) {
+          tick(dt);
+          draw();
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    margin: var(--edge) var(--edge) 0;
+    height: calc(100svh - var(--edge));
+    min-height: 640px;
+    max-height: 1180px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ---------- the plate ---------- */
+
+  .plate {
+    position: relative;
+    container-type: size;
+    overflow: hidden;
+    /* Desktop: the etching is as tall as the plate and hangs from the right; its left edge fades
+       into the paper, where the sentence sits. Phones: it fills the width and crops to the tower. */
+    --scene-h: 100cqh;
+    --min-w: 0px;
+    --fx: 1;
+  }
+
+  .scene {
+    position: absolute;
+    bottom: 0;
+    aspect-ratio: 1536 / 864;
+    width: max(var(--min-w), calc(var(--scene-h) * 1.7778));
+    left: calc((100cqw - max(var(--min-w), calc(var(--scene-h) * 1.7778))) * var(--fx));
+  }
+
+  .scene :global(img),
+  .walk {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene :global(img) {
+    object-fit: cover;
+    transform-origin: 62% 100%;
+  }
+
+  .walk {
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .route {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 0 11;
+    opacity: 0.62;
+  }
+
+  .walk :global(.wp) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    opacity: 0.32;
+    transition: opacity var(--dur-move) var(--ease);
+  }
+
+  .walk :global(.wp.is-next) {
+    opacity: 0.85;
+  }
+
+  .user-wp {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .user-wp:global(.is-on) {
+    opacity: 1;
+    animation: drop var(--dur-move) var(--ease) both;
+  }
+
+  @keyframes drop {
+    from {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  /* The lawn in front of the arcades takes the clicks. */
+  .lawn {
+    position: absolute;
+    left: 25%;
+    right: 2%;
+    top: 81%;
+    bottom: 4.5%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: crosshair;
+  }
+
+  .lawn:focus-visible {
+    outline-offset: -4px;
+    border-radius: 12px;
+  }
+
+  /* ---------- the sky: one sentence and the action ---------- */
+
+  .intro {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--edge) + 20px + 44px + clamp(36px, 8vh, 104px));
+    left: var(--gut);
+    max-width: min(30ch, 34vw);
+  }
+
+  .lede {
+    font-size: var(--step-lead);
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 26px;
+    margin-top: 32px;
+  }
+
+  .hint {
+    margin-top: 18px;
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+
+  .coarse {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .fine {
+      display: none;
+    }
+
+    .coarse {
+      display: inline;
+    }
+  }
+
+  /* ---------- the title line: the name engraved across the paper ---------- */
+
+  .monument {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.22em;
+    padding: clamp(10px, 1.4vw, 22px) var(--gut) 0;
+    /* fitted so "Harvey Phan" runs margin to margin on one line */
+    font-size: calc((100vw - 2 * var(--margin)) * 0.1822);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.03em;
+  }
+
+  .line > span {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .line > span {
+      animation: rise 1s var(--ease) both;
+    }
+
+    .line + .line > span {
+      animation-delay: 110ms;
+    }
+
+    .intro > * {
+      animation: fade-up 0.8s var(--ease) both;
+      animation-delay: calc(420ms + var(--n, 0) * 80ms);
+    }
+
+    .intro > :nth-child(2) {
+      --n: 1;
+    }
+
+    .intro > :nth-child(3) {
+      --n: 2;
+    }
+
+    .scene :global(img) {
+      animation: settle 2.6s var(--ease) both;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.045);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- phones and tablets: the plate crops to the tower and church ---------- */
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      min-height: 700px;
+    }
+
+    .plate {
+      --scene-h: 100cqh;
+      --min-w: 100cqw;
+      --fx: 0.76;
+    }
+
+    .intro {
+      position: static;
+      grid-row: 3;
+      max-width: none;
+      padding: 18px var(--gut) calc(var(--gut) + 4px);
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.45;
+    }
+
+    .cta {
+      margin-top: 20px;
+    }
+
+    .hint {
+      margin-top: 12px;
+    }
+
+    .monument {
+      flex-direction: column;
+      gap: 0;
+      font-size: calc((100vw - 2 * var(--margin)) * 0.335);
+    }
+
+    .line + .line {
+      margin-top: -0.12em;
+    }
+
+    .lawn {
+      top: 79%;
+    }
+  }
+
+  @media (max-width: 860px) and (max-height: 760px) {
+    .hint {
+      display: none;
+    }
+  }
+
+  /* Tablets have room for the sentence in the sky again. */
+  @media (min-width: 600px) and (max-width: 860px) and (min-height: 900px) {
+    .lede {
+      font-size: var(--step-lead);
+    }
+  }
+</style>

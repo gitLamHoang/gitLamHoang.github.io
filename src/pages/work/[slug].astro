@@ -2,11 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Marked from '../../components/Marked.astro';
-import HeroVideo from '../../components/HeroVideo.astro';
 import Icon from '../../components/Icon.astro';
-import Skyline from '../../components/Skyline.astro';
-import Pipeline from '../../components/Pipeline.astro';
 
 export async function getStaticPaths() {
   const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -27,296 +23,313 @@ interface Props {
 }
 
 const { entry, prev, next } = Astro.props;
-const { title, summary, org, role, dates, stack, overview, contribution, claim, result, highlight, stat, limit, specs, links, figure, showcase } =
+const { short, summary, org, role, dates, stack, overview, contribution, method, result, stat, limit, specs, links, figure, plate, plateAlt } =
   entry.data;
-const { Content, headings } = await render(entry);
-const toc = headings.filter((h) => h.depth === 2);
+const { Content } = await render(entry);
 ---
 
-<Base title={title} description={summary} image={`/og/${entry.id}.png`}>
-  <article class="project wrap">
-    <header class="project-head">
-      <h1 class="heading-2 hero-gradient">{title}</h1>
-      <p class="summary title-1 text-2">{summary}</p>
-      <p class="facts caption-2 text-2">
-        {org}. {role}, {dates}{stack && <span class="stack">. {stack.join(', ')}</span>}
-      </p>
-    </header>
-    <div class="band"><Skyline /></div>
-
-    {
-      showcase === 'harp' && (
-        <div class="figure panel">
-          <HeroVideo />
-        </div>
-      )
-    }
-
-    {
-      figure && (
-        <figure class="figure shot panel">
-          {figure.href ? (
-            <a href={figure.href} class="shot-link">
-              <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1440px) 100vw, 1376px" />
-            </a>
-          ) : (
-            <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1440px) 100vw, 1376px" />
-          )}
-          <figcaption class="caption-2 text-2">{figure.caption}</figcaption>
-        </figure>
-      )
-    }
-
-    <div class="intro-block">
-      <div class="measure" data-reveal>
-        <h2 class="heading-5">The project</h2>
-        <p class="body-3">{overview}</p>
-        <h2 class="heading-5">My part</h2>
-        <p class="body-3">{contribution}</p>
+<Base title={short} description={summary} image={`/og/${entry.id}.png`}>
+  <article class="project">
+    <!-- ---------- the title, the facts, and the project's plate ---------- -->
+    <header class="sheet">
+      <div class="head-text" data-reveal>
+        <h1 class="t-head">{short}</h1>
+        <p class="t-lead summary">{summary}</p>
+        <dl class="meta">
+          <div><dt class="t-small muted">Organization</dt><dd>{org}</dd></div>
+          <div><dt class="t-small muted">Role</dt><dd>{role}</dd></div>
+          <div><dt class="t-small muted">Dates</dt><dd>{dates}</dd></div>
+          {stack && <div><dt class="t-small muted">Stack</dt><dd>{stack.join(', ')}</dd></div>}
+        </dl>
       </div>
+      <figure class="head-plate">
+        <Image src={plate} alt={plateAlt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 58vw" loading="eager" />
+      </figure>
+    </header>
+
+    <!-- ---------- the whole project, then my part, with its spec sheet at the side ---------- -->
+    <section class="wrap grid story section" aria-label="The project and my part">
       {
         specs && (
-          <dl class="specs side-specs panel" data-reveal>
+          <dl class="specs t-small" data-reveal>
             {specs.map((sp) => (
               <div>
-                <dt>{sp.label}</dt>
-                <dd class="body-6">{sp.value}</dd>
+                <dt class="muted">{sp.label}</dt>
+                <dd>{sp.value}</dd>
               </div>
             ))}
           </dl>
         )
       }
-    </div>
+      <div class="story-text" data-reveal>
+        <h2 class="t-lead strong">The project</h2>
+        <p>{overview}</p>
+        <h2 class="t-lead strong">My part</h2>
+        <p>{contribution}</p>
+      </div>
+    </section>
 
-    <dl class="evidence panel" data-reveal>
-      {
-        stat && (
-          <div class="stat">
-            <dt class="heading-2 tnum">{stat.value}</dt>
-            <dd class="body-6 text-2">{stat.label}</dd>
+    <!-- ---------- the headline number, the result, and its limit on one quiet line ---------- -->
+    <section class="wrap grid outcome section" aria-labelledby="result-title" data-reveal>
+      <h2 id="result-title" class="sr-only">Result</h2>
+      {stat && <p class="stat tnum">{stat.value}</p>}
+      <div class="outcome-text">
+        {stat && <p class="t-lead">{stat.label}</p>}
+        <p>{result}</p>
+        <p class="t-small muted limit">Limit: {limit}</p>
+      </div>
+    </section>
+
+    {
+      method && (
+        <section class="wrap grid section how" aria-labelledby="how-title">
+          <h2 id="how-title" class="t-lead strong how-title" data-reveal>
+            <span>How it was built</span>
+          </h2>
+          <ul class="how-list" data-reveal>
+            {method.map((m) => (
+              <li>{m}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      figure && (
+        <figure class="wrap section shot" data-reveal>
+          <div class="shot-frame">
+            {figure.href ? (
+              <a href={figure.href}>
+                <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 1440px) 100vw, 1376px" />
+              </a>
+            ) : (
+              <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 1440px) 100vw, 1376px" />
+            )}
           </div>
-        )
-      }
-      <div>
-        <dt class="title-4 text-2">Claim</dt>
-        <dd class="body-3">{claim}</dd>
-      </div>
-      <div>
-        <dt class="title-4 text-2">Result</dt>
-        <dd class="body-3"><Marked text={result} highlight={highlight} /></dd>
-      </div>
-      <div>
-        <dt class="title-4 text-2">Limit</dt>
-        <dd class="body-3">{limit}</dd>
-      </div>
-    </dl>
-
-    {
-      links.length > 0 && (
-        <ul class="link-row project-links">
-          {links.map((l) => (
-            <li>
-              <a href={l.href}>{l.label} <Icon name="arrowUpRight" /></a>
-            </li>
-          ))}
-        </ul>
+          <figcaption class="t-small muted">{figure.caption}</figcaption>
+        </figure>
       )
     }
 
-    {
-      showcase === 'harp' && (
-        <div class="figure">
-          <h2 class="heading-5 h-sub">How the controller decides</h2>
-          <Pipeline />
-          <p class="lab-link"><a class="btn" href="/lab/">Open the crowd lab <Icon name="arrowRight" /></a></p>
-        </div>
-      )
-    }
-
-    <div class="prose-grid">
+    <!-- ---------- the long write-up ---------- -->
+    <section class="wrap grid section" aria-label="Write-up">
       <div class="prose">
         <Content />
       </div>
       {
-        toc.length > 1 && (
-          <nav class="toc" aria-label="On this page" data-toc>
-            <p class="toc-title title-4 text-2">On this page</p>
+        links.length > 0 && (
+          <aside class="sources" aria-labelledby="links-title">
+            <h2 id="links-title" class="t-small muted">Links</h2>
             <ul>
-              {toc.map((h) => (
+              {links.map((l) => (
                 <li>
-                  <a href={`#${h.slug}`}>{h.text}</a>
+                  <a class="link t-small" href={l.href}>
+                    {l.label} <Icon name="arrowUpRight" />
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
+          </aside>
         )
       }
-    </div>
+    </section>
 
-    <nav class="pager" aria-label="More work">
-      <a class="panel heading-6" href={`/work/${prev.id}/`} rel="prev"><span class="caption-1 text-2">Previous</span>{prev.data.title}</a>
-      <a class="panel heading-6 next" href={`/work/${next.id}/`} rel="next"><span class="caption-1 text-2">Next</span>{next.data.title}</a>
+    <!-- ---------- more work ---------- -->
+    <nav class="wrap grid pager section" aria-label="More work">
+      {
+        [
+          { e: prev, rel: 'prev', label: 'Previous' },
+          { e: next, rel: 'next', label: 'Next' },
+        ].map(({ e, rel, label }) => (
+          <a class:list={['pager-link', rel]} href={`/work/${e.id}/`} rel={rel}>
+            <span class="pager-plate">
+              <Image src={e.data.plate} alt="" widths={[320, 560]} sizes="(max-width: 860px) 40vw, 16vw" />
+            </span>
+            <span class="pager-text">
+              <span class="t-small muted">{label}</span>
+              <span class="t-lead">{e.data.short}</span>
+            </span>
+          </a>
+        ))
+      }
     </nav>
   </article>
 </Base>
 
-<script>
-  // Mark the section being read in the table of contents.
-  const toc = document.querySelector('[data-toc]');
-  if (toc) {
-    const links = new Map(
-      [...toc.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]),
-    );
-    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
-    const mark = () => {
-      let current = heads[0];
-      for (const h of heads) if (h.getBoundingClientRect().top < window.innerHeight * 0.35) current = h;
-      for (const [id, a] of links) a.toggleAttribute('aria-current', id === current?.id);
-    };
-    let queued = false;
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => {
-          queued = false;
-          mark();
-        });
-      },
-      { passive: true },
-    );
-    mark();
-  }
-</script>
-
 <style>
   .project {
-    padding-top: calc(var(--space-900) + var(--space-600));
+    padding-top: 20px;
   }
 
-  .project-head {
+  /* ---------- head: a paper sheet, the title on the left and the plate filling the right ---------- */
+
+  .sheet {
     display: grid;
-    gap: var(--space-300);
-    max-width: 680px;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    margin: 0 var(--edge);
+    min-height: min(calc(100svh - 112px), 940px);
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    overflow: hidden;
   }
 
-  /* The night continues: the skyline runs under the title, edge to edge. */
-  .band :global(.skyline) {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-top: var(--space-400);
+  .head-text {
+    display: grid;
+    gap: 24px;
+    align-content: end;
+    padding: clamp(32px, 4vw, 64px) var(--gut);
   }
 
-  .figure {
-    margin-top: var(--space-600);
+  .summary {
+    max-width: 34ch;
   }
 
-  .figure.panel,
-  .shot {
-    padding: var(--space-75);
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px var(--col-gap);
+    margin-top: 16px;
   }
 
-  .shot img {
+  .meta dd {
+    margin-top: 2px;
+  }
+
+  .head-plate {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .head-plate :global(img) {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-height: 820px;
+    height: 100%;
     object-fit: cover;
-    object-position: top;
-    border-radius: var(--radius-lg);
-    background: #ffffff;
   }
 
-  .shot figcaption {
-    padding: var(--space-100) var(--space-75) var(--space-50);
-  }
-
-  .intro-block {
-    display: grid;
-    grid-template-columns: minmax(0, 36rem) minmax(0, 22rem);
-    justify-content: space-between;
-    gap: var(--space-600);
-    margin-top: var(--space-900);
-  }
-
-  .measure {
-    display: grid;
-    gap: var(--space-200);
-    align-content: start;
-  }
-
-  .measure p + h2 {
-    margin-top: var(--space-400);
-  }
-
-  .side-specs {
-    align-self: start;
-    padding: var(--space-300);
-  }
-
-  .evidence {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-300) var(--space-600);
-    margin: var(--space-600) 0 0;
-    padding: var(--space-400);
-  }
-
-  .evidence .stat {
-    grid-column: 1 / -1;
-    display: grid;
-    gap: var(--space-50);
-  }
-
-  .evidence .stat dt {
-    color: var(--accent);
-  }
-
-  .evidence dd {
-    margin-top: var(--space-50);
-  }
-
-  .project-links {
-    margin-top: var(--space-200);
-  }
-
-  .project-links :global(.icon),
-  .lab-link :global(.icon) {
-    width: 16px;
-    height: 16px;
-  }
-
-  .h-sub {
-    margin-bottom: var(--space-300);
-  }
-
-  .lab-link {
-    margin-top: var(--space-300);
-  }
-
-  @media (max-width: 1000px) {
-    .intro-block,
-    .evidence {
-      grid-template-columns: minmax(0, 1fr);
+  @media (prefers-reduced-motion: no-preference) {
+    .head-plate :global(img) {
+      animation: settle 2.2s var(--ease) both;
     }
   }
 
-  /* ---------- the write-up and its contents ---------- */
+  @keyframes settle {
+    from {
+      transform: scale(1.05);
+      opacity: 0;
+    }
+  }
 
-  .prose-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 36rem) minmax(0, 15rem);
-    justify-content: space-between;
-    gap: var(--space-600);
+  /* ---------- the project and my part ---------- */
+
+  .story {
     align-items: start;
-    margin-top: var(--space-800);
+  }
+
+  .specs {
+    grid-column: 1 / 4;
+    display: grid;
+    gap: 18px;
+  }
+
+  .specs dd {
+    margin-top: 2px;
+  }
+
+  .story-text {
+    grid-column: 5 / 12;
+    display: grid;
+    gap: 14px;
+    max-width: 68ch;
+  }
+
+  .story-text h2 + p {
+    margin-bottom: 26px;
+  }
+
+  /* ---------- outcome ---------- */
+
+  .outcome {
+    align-items: end;
+  }
+
+  .stat {
+    grid-column: 1 / 5;
+    font-size: clamp(4rem, 2rem + 7vw, 9.5rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+  }
+
+  .outcome-text {
+    grid-column: 5 / 12;
+    display: grid;
+    gap: 14px;
+    max-width: 68ch;
+  }
+
+  .limit {
+    margin-top: 6px;
+  }
+
+  /* ---------- method ---------- */
+
+  .how {
+    align-items: start;
+  }
+
+  .how-title {
+    grid-column: 1 / 4;
+  }
+
+  .how-list {
+    grid-column: 5 / 12;
+    display: grid;
+    gap: 18px;
+    max-width: 68ch;
+    list-style: disc;
+    padding-left: 1.1em;
+  }
+
+  .how-list li::marker {
+    color: var(--muted);
+  }
+
+  /* ---------- figure ---------- */
+
+  .shot {
+    display: grid;
+    gap: 12px;
+  }
+
+  .shot-frame {
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .shot-frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .shot figcaption {
+    max-width: 72ch;
+  }
+
+  /* ---------- prose ---------- */
+
+  .prose {
+    grid-column: 5 / 12;
+    max-width: 68ch;
   }
 
   .prose :global(h2) {
-    margin-top: var(--space-700);
-    font-size: 1.5rem;
-    line-height: 2rem;
+    margin: 56px 0 16px;
+    font-size: var(--step-lead);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.012em;
   }
 
   .prose :global(h2:first-child) {
@@ -324,9 +337,8 @@ const toc = headings.filter((h) => h.depth === 2);
   }
 
   .prose :global(h3) {
-    margin-top: var(--space-500);
-    font-size: 1.25rem;
-    line-height: 1.75rem;
+    margin: 32px 0 10px;
+    font-size: var(--step-body);
     font-weight: 600;
   }
 
@@ -334,145 +346,188 @@ const toc = headings.filter((h) => h.depth === 2);
   .prose :global(ul),
   .prose :global(ol),
   .prose :global(table) {
-    margin-top: var(--space-200);
+    margin-bottom: 18px;
   }
 
   .prose :global(ul),
   .prose :global(ol) {
-    padding-left: 1.25em;
+    padding-left: 1.2em;
+  }
+
+  .prose :global(ul) {
+    list-style: disc;
+  }
+
+  .prose :global(ol) {
+    list-style: decimal;
   }
 
   .prose :global(li + li) {
-    margin-top: var(--space-75);
+    margin-top: 8px;
   }
 
   .prose :global(li::marker) {
-    color: var(--text-3);
+    color: var(--muted);
   }
 
   .prose :global(strong) {
     font-weight: 600;
   }
 
-  /* Real tables keep their row lines. */
+  .prose :global(a) {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
   .prose :global(table) {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font-size: var(--step-small);
     font-variant-numeric: tabular-nums;
   }
 
   .prose :global(th),
   .prose :global(td) {
-    padding: var(--space-100) var(--space-200) var(--space-100) 0;
+    padding: 10px 12px 10px 0;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--border);
   }
 
   .prose :global(th) {
-    color: var(--text-2);
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  .toc {
+  .prose :global(code) {
+    font-size: 0.92em;
+  }
+
+  .sources {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    align-self: start;
     position: sticky;
-    top: var(--space-900);
+    top: 32px;
   }
 
-  .toc ul {
-    margin: var(--space-75) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .toc a {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
-    padding: var(--space-75) var(--space-100);
-    border-radius: var(--radius-lg);
-    color: var(--text-2);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+  .sources h2 {
+    margin-bottom: 10px;
     font-weight: 500;
-    text-decoration: none;
-    transition:
-      color var(--dur-fade) var(--ease),
-      background-color var(--dur-fade) var(--ease);
   }
 
-  .toc a[aria-current] {
-    color: var(--text);
-    background: var(--surface-2);
+  .sources ul {
+    display: grid;
+  }
+
+  .sources .link {
+    align-items: flex-start;
+    min-height: 0;
+    padding: 6px 0;
+  }
+
+  .sources :global(.icon) {
+    flex: none;
+    margin-top: 4px;
+  }
+
+  /* ---------- pager ---------- */
+
+  .pager-link {
+    grid-column: 1 / 7;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    transition: background-color var(--dur-fade) var(--ease);
+  }
+
+  .pager-link.next {
+    grid-column: 7 / 13;
+  }
+
+  .pager-plate {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: calc(var(--radius-card) - 16px);
+  }
+
+  .pager-plate :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .pager-text {
+    display: grid;
+    gap: 4px;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .toc a:hover {
-      color: var(--text);
+    .pager-link:hover .pager-plate :global(img) {
+      transform: scale(1.05);
     }
   }
 
-  @media (max-width: 1000px) {
-    .prose-grid {
+  @media (hover: hover) and (pointer: fine) {
+    .pager-link:hover {
+      background: var(--paper-deep);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .sheet {
       grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
     }
 
-    .toc {
-      display: none;
-    }
-  }
-
-  .pager {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-300);
-    margin-top: var(--space-900);
-  }
-
-  .pager a {
-    display: grid;
-    gap: var(--space-75);
-    padding: var(--space-400) var(--space-300);
-    text-decoration: none;
-    transition:
-      background-color var(--dur-fade) var(--ease),
-      transform var(--dur-fade) var(--ease);
-  }
-
-  .pager .next {
-    text-align: right;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .pager a:hover {
-      background: var(--surface-2);
-      transform: translateY(-2px);
-    }
-  }
-
-  .pager a:active {
-    transform: scale(0.98);
-  }
-
-  @media (max-width: 640px) {
-    .prose :global(table) {
-      display: block;
-      overflow-x: auto;
+    .head-plate {
+      order: -1;
+      aspect-ratio: 4 / 3;
     }
 
-    .prose :global(th),
-    .prose :global(td) {
-      min-width: 9rem;
+    .specs,
+    .story-text,
+    .stat,
+    .outcome-text,
+    .how-title,
+    .how-list,
+    .prose,
+    .sources {
+      grid-column: 1 / -1;
+    }
+
+    .specs {
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 40px;
+    }
+
+    .outcome {
+      row-gap: 20px;
+    }
+
+    .how-title {
+      margin-bottom: 20px;
+    }
+
+    .sources {
+      grid-row: auto;
+      position: static;
+      margin-top: 32px;
     }
 
     .pager {
-      grid-template-columns: 1fr;
+      row-gap: 12px;
     }
 
-    .pager .next {
-      text-align: left;
+    .pager-link,
+    .pager-link.next {
+      grid-column: 1 / -1;
     }
   }
 </style>

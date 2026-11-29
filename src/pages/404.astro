@@ -2,47 +2,54 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Epigraph from '../components/Epigraph.astro';
-import still from '../assets/harp/film-end.jpg';
+import Icon from '../components/Icon.astro';
+import plate from '../assets/art/plate-harp.jpg';
 ---
 
 <Base title="Page not found">
-  <section class="lost" aria-labelledby="lost-title">
-    <Image class="still" src={still} alt="" widths={[960, 1600]} sizes="100vw" loading="eager" />
-    <div class="card panel">
-      <h1 id="lost-title" class="heading-2 hero-gradient">No waypoint here.</h1>
-      <p class="title-2 text-2">This page does not exist. The link may be old or mistyped.</p>
+  <section class="wrap grid lost" aria-labelledby="lost-title">
+    <div class="lost-text" data-reveal>
+      <h1 id="lost-title" class="t-head">No waypoint here</h1>
+      <p class="t-lead">This page does not exist. The link may be old or mistyped.</p>
       <Epigraph quote="notFound" />
-      <a class="btn btn-primary" href="/">Back to the start</a>
+      <a class="btn" href="/">Back to the start <Icon name="arrowRight" /></a>
     </div>
+    <figure class="lost-plate">
+      <Image src={plate} alt="An etching of a small humanoid robot walking a dotted waypoint path through students under sandstone arcades." widths={[640, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" />
+    </figure>
   </section>
 </Base>
 
 <style>
   .lost {
-    position: relative;
-    display: grid;
-    place-items: end start;
-    min-height: 100dvh;
-    padding: calc(var(--space-900) + var(--space-600)) var(--gutter) var(--gutter);
-    overflow: hidden;
+    align-items: center;
+    row-gap: 40px;
+    min-height: calc(100svh - 120px);
+    padding-top: 40px;
   }
 
-  .still {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 70% 50%;
-    opacity: 0.55;
-  }
-
-  .card {
-    position: relative;
+  .lost-text {
+    grid-column: 1 / 6;
     display: grid;
-    gap: var(--space-300);
+    gap: 28px;
     justify-items: start;
-    width: min(100%, 34rem);
-    padding: var(--space-400);
+  }
+
+  .lost-plate {
+    grid-column: 7 / 13;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .lost-plate :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 860px) {
+    .lost-text,
+    .lost-plate {
+      grid-column: 1 / -1;
+    }
   }
 </style>
