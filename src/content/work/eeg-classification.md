@@ -2,8 +2,6 @@
 title: Cross-subject EEG state classification
 short: 'Cross-subject EEG classification'
 line: 'Spectral features that tell eyes open from eyes closed in people the model never saw.'
-plate: ../../assets/art/plate-eeg.jpg
-plateAlt: 'An etching of a head in profile wearing an electrode cap, with brain-wave traces on a paper strip.'
 summary: An auditable EEG pipeline, from hash-verified public recordings to predictions on participants the model never saw.
 org: Hanoi University of Science and Technology
 role: Machine Learning Researcher

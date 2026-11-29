@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Epigraph from '../components/Epigraph.astro';
 import Icon from '../components/Icon.astro';
-import plate from '../assets/art/plate-harp.jpg';
+import plate from '../assets/harp/film-poster.jpg';
 ---
 
 <Base title="Page not found">
@@ -15,7 +15,7 @@ import plate from '../assets/art/plate-harp.jpg';
       <a class="btn" href="/">Back to the start <Icon name="arrowRight" /></a>
     </div>
     <figure class="lost-plate">
-      <Image src={plate} alt="An etching of a small humanoid robot walking a dotted waypoint path through students under sandstone arcades." widths={[640, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" />
+      <Image src={plate} alt="A native MuJoCo Unitree G1 walking among pedestrians inside a building, replayed from a recorded HARP run." widths={[640, 1200]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" />
     </figure>
   </section>
 </Base>

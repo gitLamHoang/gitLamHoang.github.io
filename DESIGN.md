@@ -1,6 +1,6 @@
 ---
 name: Harvey Phan
-description: Harvey Phan's robotics and AI portfolio, printed in one cobalt ink on cream paper like an antique copperplate etching.
+description: Harvey Phan's robotics and AI portfolio, cobalt ink and a touch of clay on cream paper, with etchings of Stanford and real figures from the work.
 colors:
   ground: "#f7f2e7"
   paper: "#f2e9d5"
@@ -9,6 +9,7 @@ colors:
   muted: "#45557a"
   accent: "#24418c"
   accent-press: "#1c3473"
+  clay: "#a4492a"
   border: "#d9cdb3"
 typography:
   display:
@@ -41,6 +42,7 @@ typography:
     lineHeight: 1.5
 rounded:
   md: "10px"
+  figure: "8px"
   lg: "16px"
   card: "28px"
   full: "999px"
@@ -49,7 +51,7 @@ spacing:
   gut: "clamp(20px, 2.6vw, 40px)"
   margin: "calc(12px + clamp(20px, 2.6vw, 40px))"
   col-gap: "clamp(16px, 1.8vw, 28px)"
-  section: "clamp(112px, 13vw, 208px)"
+  section: "clamp(88px, 9vw, 144px)"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
@@ -90,36 +92,38 @@ components:
 
 **Creative North Star: "The Copperplate Print"**
 
-The site is an antique topographical etching: cream paper, one cobalt ink, and engraved plates of Stanford and of each project. Everything a visitor reads or sees is printed in that ink. The hero is a paper card holding an etching of the Main Quad, a sentence and the one action set in its sky, and the name "Harvey Phan" engraved across the paper beneath it margin to margin, like the title line of a print. The footer returns the same composition with the Dish in the foothills and the name engraved again.
+The site is set like a fine print: cream paper, cobalt ink, a second ink of clay for numbers, an engraved etching of Stanford in the hero and the footer, and real figures from each project. The hero is a paper card holding an etching of the Main Quad, a sentence and the one action set in its sky, and the name "Harvey Phan" engraved across the paper beneath it margin to margin, like the title line of a print. The footer returns the same composition with the Dish in the foothills and the name engraved again.
 
-Density is wide and quiet: a 12-column grid inside one pair of outer margins, large section gaps, and plates scattered at their own widths and sides with empty paper around them. Depth is tone, never shadow: the page is the ground, cards and plates sit a step deeper on paper, the menu floats a step deeper still. Photographs are printed in the ink through a shared duotone filter so nothing on the page breaks the one-ink rule.
+Density is calm and regular (Harvey, 2026-11-28: "too much blank space", "simple, elegant, professional"): a 12-column grid inside one pair of outer margins, sections that open under a fine rule with the heading left and a Specter line right, and content set in plain rows and grids. The etchings are Stanford's landscape (the hero, the strips between sections, the footer), never the work; every project shows a real figure from its own work (a run, a diagram, a chart, a screen) laid on a paper panel. Depth is tone, never shadow. Photographs keep their own colour.
 
 The site is light only. Print turns it into a clean black-on-white CV. The direction comes from Harvey's reference, an engraved cobalt-on-cream footer (2026-11-28); the dark night poster, elaya, launch film and open-design systems are retired and do not return.
 
 **Key Characteristics:**
 - Light only: one ground, one ink, one accent used on the action.
 - One face, Instrument Sans, at five sizes; the name is the one display size, fitted margin to margin.
-- AI-generated cobalt-on-cream copperplate etchings as the art: the Quad hero, the Dish footer, one plate per project.
-- Cards are paper at a 28px radius; plates and photographs are square-cornered.
-- Flat: no gradients, shadows, glass, pill badges, eyebrow labels, monospace, or hairline rules.
+- AI-generated cobalt-on-cream etchings of Stanford: the Quad hero, three landscape strips between sections, and the Dish footer; real figures for the projects; photographs in their own colour.
+- A second ink, Clay, for measured numbers and the marks of current work.
+- Small, quiet details: fine rules under section openings and between record rows, stack tags, a dotted Experience timeline.
+- Flat: no gradients, shadows, glass, eyebrow labels, or monospace.
 
 ## Colors
 
 Cream paper in three tones, one deep cobalt ink with a quieter muted step, and one brighter cobalt reserved for the action.
 
 ### Primary
+- **Clay** (`clay`): the second ink, a fired terracotta. Measured numbers (the result on each card, the big stat on a write-up, the years in the record), the dot before current work and on current Experience roles, and the visitor's own waypoint ring on the hero lawn. Never a fill, never a heading.
 - **Action Cobalt** (`accent`): the fill of the one action per group (Download resume, Resume, Back to the start), the focus outline, and the user's own waypoint ring on the hero lawn. Pressed and hovered it deepens to **Pressed Cobalt** (`accent-press`). Text on it is the ground colour.
 
 ### Neutral
 - **Cream Ground** (`ground`): the page itself, text on the action fill, the menu item hover, and the selection text.
-- **Plate Paper** (`paper`): every card (hero, write-up head, footer, pager links) and the well behind plates and photographs. Also the highlight end of the duotone filter.
+- **Plate Paper** (`paper`): every card (hero, write-up head, footer, pager links) and the panel behind each project figure.
 - **Deep Paper** (`paper-deep`): one tone step down, for the floating menu sheet and the pager link hover.
-- **Cobalt Ink** (`ink`): all text, the H mark, the G1's route and waypoint rings, the selection fill, and the shadow end of the duotone filter. The G1 sprite is recoloured to this ink.
+- **Cobalt Ink** (`ink`): all text, the H mark, the G1's route and waypoint rings, the selection fill. The G1 sprite is recoloured to this ink.
 - **Muted Ink** (`muted`): captions, dates, meta labels, the hero hint, footer link lists, and quote attributions.
-- **Paper Edge** (`border`): the one edge colour, used only where a data table in a write-up needs row separation and in the command palette.
+- **Paper Edge** (`border`): the one line colour: section rules, record rows, about facts, the Experience timeline, tag outlines, figure edges, write-up tables, and the command palette.
 
 ### Named Rules
-**The One Ink Rule.** Everything on the page is printed in cobalt on cream. Photographs and the certificate go through the duotone filter (shadows Cobalt Ink, highlights Plate Paper); people photos may restore their colour on hover, nothing else may.
+**The Two Inks Rule.** Type and drawing are cobalt on cream; Clay marks numbers and current work and nothing else. Pictures are never recoloured: photographs and project figures show their own colours (Harvey, 2026-11-28).
 
 **The Action Rule.** Action Cobalt marks the action and the focus ring, not headings, links in text, or decoration. Text links stay in the ink and ink in an underline on hover.
 
@@ -150,19 +154,19 @@ Cream paper in three tones, one deep cobalt ink with a quieter muted step, and o
 
 One pair of outer margins: cards sit 12px (`edge`) from the viewport, and content inside them and on the page aligns to `margin` (`edge` plus a fluid `gut`). Content uses a 12-column grid with a fluid `col-gap`; sections are separated by `section`, and a section title sits 48 to 96px above its content.
 
-The home work list is a scatter: plates alternate left (6 columns, 3:2), right (4 columns, 4:5, dropped to start below the left plate), and inset (7 columns, 16:9), with large row gaps. People are placed in staggered pairs. Write-ups open with a paper sheet split 42:58 (text left, plate filling the right), then a 3-column side rail against a 7-column text column. Everything collapses to one column at 860px; the hero's plate crops toward the tower and church and the sentence moves below it.
+Every section opens with `sec-head`: a fine rule, the headline on the left, the Specter line on the right. Work is the lead project across the row (figure 7fr, text 5fr), then the other four in a grid of two; each card is a figure panel, then org and dates, title, one line, the clay result, and up to four stack tags. About is the paragraph (8 columns) with three ruled facts beside it. Experience is two columns, Now and Before, each on a fine timeline. People are three equal photographs. Research is four ruled groups in a grid of two: Papers, Awards, Education, Skills. Write-ups open with a paper sheet split 42:58 (text left, the figure whole on the right with its caption), then a 3-column side rail against a 7-column text column. Everything collapses to one column at 860px.
 
 ## Elevation & Depth
 
-Flat. There are no shadows, no gradients, no blur. Depth is a tone step: Cream Ground, then Plate Paper for cards and plate wells, then Deep Paper for the floating menu sheet and hovered pager links. The hero etching fades into the paper by its own art, not by a gradient overlay.
+Flat. There are no shadows, no gradients, no blur. Depth is a tone step: Cream Ground, then Plate Paper for cards and figure panels, then Deep Paper for the floating menu sheet and hovered pager links. The hero etching fades into the paper by its own art, not by a gradient overlay.
 
 **The Tone Step Rule.** To lift something, move it one paper tone deeper. Never add a shadow, border, or blur.
 
 ## Shapes
 
-Two corner languages. Containers made of paper (the hero card, write-up head sheet, footer card, pager links) take a generous 28px radius (`card`). Plates and photographs are square-cornered, cut like printed plates, and clip their image. Actions (buttons, the search button, the skip link) are fully round; the menu sheet is 16px with 10px items inside it. The H mark is an ink square with rounded corners.
+Containers made of paper (the hero card, write-up head sheet, footer card, pager links) take a generous 28px radius (`card`); figure panels take 16px (`lg`) and the figures inside them 8px (`figure`). Photographs are square-cornered. Actions (buttons, the search button, the skip link) are fully round; the menu sheet is 16px with 10px items inside it. The H mark is an ink square with rounded corners.
 
-**The Plate Edge Rule.** A plate or photograph has square corners and no frame; only paper cards are rounded.
+**The Figure Edge Rule.** A project figure has an 8px radius and a 1px Paper Edge outline, so white charts and screens hold their edge on paper; photographs stay square with no frame.
 
 ## Components
 
@@ -183,8 +187,14 @@ Solid, compact, cobalt.
 ### Navigation
 A plain bar: the H mark, four section links with ink-in underlines, a round search button, and the Resume button. On the home page it rides inside the hero card over the plate's sky. Under 860px the links and search hide and a Menu disclosure opens a Deep Paper sheet that floats on its tone step and fades in.
 
-### Plates
-Square-cornered etchings on a Plate Paper well, linked to their write-up. On hover the plate scales slowly (to about 1.035 over 1.1s).
+### Figure panels
+A real figure from the project on a Plate Paper panel (16px radius, 3:2, inner padding), the image with a Paper Edge outline and an 8px radius. Charts and diagrams (`fit: contain`) sit whole; screens and runs (`fit: cover`) crop from the top. The whole card is the link; on hover the figure scales to 1.02 and the title inks its underline.
+
+### Scenery
+Between sections the page walks across campus: edge-to-edge strips of etched Stanford landscape (Palm Drive after Work, the Quad's arcade and Memorial Church after Experience, Green Library with Hoover Tower after People), then the Dish in the footer. Each etching has its paper lifted to the Cream Ground and every edge faded into it by `fade` in the art pipeline, so the strip has no box. A strip stands in for the gap before the next section (`src/components/Scenery.astro`); it is decorative and hidden from assistive tech and from print.
+
+### Tags and marks
+Stack tags are small outlined pills in Muted Ink. A Clay dot marks current work. Experience roles hang on a 1px timeline, each with a 10px ring (filled Clay while current).
 
 ### The Walking G1 (signature)
 On the hero lawn the G1 sprite walks HARP's waypoint model (`src/lib/route-model.ts`) along a dotted ink route between three faint ink rings; the next ring brightens. Click or tap the lawn to give it a new waypoint, marked by an Action Cobalt ring that drops in. Under reduced motion it jumps to the waypoint instead of walking.
@@ -195,15 +205,17 @@ One weighted ease (`cubic-bezier(0.22, 1, 0.36, 1)`). On load the name rises lin
 ## Do's and Don'ts
 
 ### Do:
-- **Do** print every photograph and document scan in the ink through the duotone filter.
+- **Do** show photographs and project figures in their own colours.
 - **Do** keep Action Cobalt for the action and the focus ring; one primary button per group.
 - **Do** set text at the five sizes only, and fit the name margin to margin.
-- **Do** put paper cards at 28px and leave plates and photographs square.
+- **Do** put paper cards at 28px, figure panels at 16px, figures at 8px, and leave photographs square.
 - **Do** lift with a paper tone step.
 - **Do** drop travel under reduced motion.
 
 ### Don't:
-- **Don't** add gradients, shadows, glass or blur, pill badges, eyebrow or kicker labels, monospace, or hairline rules.
+- **Don't** add gradients, shadows, glass or blur, eyebrow or kicker labels, or monospace. Lines are 1px Paper Edge and only structural.
+- **Don't** use AI-drawn pictures for projects; show the work itself.
+- **Don't** describe work in progress with negative wording on the home page; give the line and leave the number out.
 - **Don't** add a second typeface, italics, or capitals.
 - **Don't** add a dark theme or a theme toggle.
 - **Don't** bring back the night poster, elaya, launch film, or open-design systems.
@@ -212,3 +224,5 @@ One weighted ease (`cubic-bezier(0.22, 1, 0.36, 1)`). On load the name rises lin
 
 - 2026-11-28: direction taken from Harvey's reference, an engraved cobalt-on-cream footer. Light only, cream paper and cobalt ink.
 - 2026-11-28: the dark night poster, elaya (Geist, black, gold), launch film, and open-design systems are retired.
+- 2026-11-28 (Harvey: "the background seems monotone"): etched landscape strips of Palm Drive, the arcade and Green Library return the old version's scene-per-section rhythm in the new ink.
+- 2026-11-28 (polish): the scattered plates and the duotone filter are gone; project etchings replaced by real figures; Clay added as a second ink; fine rules, tags and the Experience timeline added; the home page went from about 12 screens to 8.

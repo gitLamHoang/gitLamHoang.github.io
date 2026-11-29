@@ -13,6 +13,8 @@
   --accent: #24418c;
   --accent-press: #1c3473;
   --on-accent: #f7f2e7;
+  /* the second ink, a fired clay: measured numbers and the marks of work in progress */
+  --clay: #a4492a;
 
   /* names the command palette still reads */
   --text: var(--ink);
@@ -34,7 +36,7 @@
   --gut: clamp(20px, 2.6vw, 40px);
   --margin: calc(var(--edge) + var(--gut));
   --col-gap: clamp(16px, 1.8vw, 28px);
-  --section: clamp(112px, 13vw, 208px);
+  --section: clamp(88px, 9vw, 144px);
 
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -220,8 +222,46 @@ button {
   padding-top: var(--section);
 }
 
-.section-title {
-  margin-bottom: clamp(48px, 6vw, 96px);
+/* A section opens under a fine rule: its heading on the left and its Specter line on the right. */
+.sec-head {
+  display: grid;
+  padding-top: clamp(20px, 2vw, 28px);
+  border-top: 1px solid var(--border);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px var(--col-gap);
+  margin-bottom: clamp(32px, 3.6vw, 56px);
+}
+
+.sec-head .quote {
+  max-width: 30ch;
+  justify-self: end;
+}
+
+.sec-head .quote p {
+  font-size: var(--step-body);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.sec-head .quote figcaption {
+  margin-top: 6px;
+}
+
+.sec-lede {
+  margin-top: 14px;
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .sec-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sec-head .quote {
+    justify-self: start;
+  }
 }
 
 /* ---------- controls ---------- */
@@ -299,9 +339,69 @@ button {
   }
 }
 
-/* A picture printed in the page's one ink: shadows in cobalt, highlights in paper. */
-.duotone {
-  filter: url('#duotone');
+/* ---------- small marks ---------- */
+
+/* A quiet tag for a tool or a stack item. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: var(--step-small);
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* A clay dot for work that is still going. */
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--clay);
+  vertical-align: 0.08em;
+}
+
+.clay {
+  color: var(--clay);
+}
+
+/* A real figure from the work, laid on a paper panel: charts and diagrams whole, screens from the top. */
+.panel {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: clamp(14px, 1.6vw, 24px);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.panel img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: transform 1.1s var(--ease);
+}
+
+.panel.is-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
 /* ---------- a Harvey Specter line, set quietly ---------- */

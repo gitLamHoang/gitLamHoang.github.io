@@ -5,34 +5,49 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Epigraph from '../components/Epigraph.astro';
 import Icon from '../components/Icon.astro';
-import certificate from '../assets/immc/immc-2025-honorable-mention.png';
-import { balancingNumbers } from '../lib/balancing';
+import Scenery from '../components/Scenery.astro';
+import palmDrive from '../assets/art/scene-palmdrive.jpg';
+import arcade from '../assets/art/scene-arcade.jpg';
+import library from '../assets/art/scene-library.jpg';
 import { education, experience, honors, immc, papers, people, person, scores, tools } from '../data/profile';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const now = experience.filter((r) => r.dates.includes('Present'));
 const before = experience.filter((r) => !r.dates.includes('Present'));
 const [balancing, macro] = papers;
-const terms = balancingNumbers(6).slice(1).join(', ');
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.jpg', { eager: true });
 const photo = (slug: string) => photos[`../assets/people/${slug}.jpg`].default;
 
-// The research table: groups of rows, each a kind, the item, and a value (a link where there is one).
+// The research record, in four groups: a heading, then rows of an item, a quiet note and a year.
 const record = [
-  [
-    { kind: 'Paper', item: balancing.title, note: `${balancing.venue}. B(n) = 6B(n − 1) − B(n − 2): ${terms}, …`, value: '2025', href: `https://doi.org/${balancing.doi}` },
-    { kind: 'Paper', item: 'AI-based forecasting of inflation, GDP and unemployment', note: `${macro.venue}. Second of six authors; the hybrid model led with ${macro.highlight}.`, value: '2025', href: `https://doi.org/${macro.doi}` },
-  ],
-  immc.certificates.map((c) => ({ kind: 'IM²C', item: c.label, note: 'Hanoi-Amsterdam High School for the Gifted, representing Vietnam', value: c.year, href: c.pdf })),
-  honors.slice(0, 2).map((h) => ({ kind: 'Olympiad', item: h, note: '', value: '', href: '' })),
-  education.map((e) => ({ kind: 'Education', item: e.school, note: e.detail, value: e.school.startsWith('Stanford') ? '2030' : '2026', href: '' })),
-  [{ kind: 'Scores', item: scores.join(' · '), note: '', value: '', href: '' }],
-  tools.map((t) => ({ kind: 'Skills', item: t.group, note: t.items, value: '', href: '' })),
+  {
+    title: 'Papers',
+    rows: [
+      { item: balancing.title, note: balancing.venue, value: '2025', href: `https://doi.org/${balancing.doi}` },
+      { item: 'AI-based forecasting of inflation, GDP and unemployment', note: `${macro.venue}. Second of six authors.`, value: '2025', href: `https://doi.org/${macro.doi}` },
+    ],
+  },
+  {
+    title: 'Awards',
+    rows: [
+      ...immc.certificates.map((c) => ({ item: c.label, note: '', value: c.year, href: c.pdf })),
+      ...honors.slice(0, 2).map((h) => ({ item: h, note: '', value: '', href: '' })),
+    ],
+  },
+  {
+    title: 'Education',
+    rows: [
+      ...education.map((e) => ({ item: e.school, note: e.detail, value: '', href: '' })),
+      { item: 'Scores', note: scores.join(' · '), value: '', href: '' },
+    ],
+  },
+  {
+    title: 'Skills',
+    rows: tools.map((t) => ({ item: t.group, note: t.items, value: '', href: '' })),
+  },
 ];
 
-// Placements for the scattered plates: left 3:2, right 4:5, inset 16:9, then again.
-const place = ['p-left', 'p-right', 'p-inset', 'p-left', 'p-right'];
 
 // schema.org records for the two papers, so search engines can cite them.
 const scholarly = papers.map((p) => ({
@@ -50,70 +65,88 @@ const scholarly = papers.map((p) => ({
 <Base structured={scholarly} home>
   <Hero />
 
-  <!-- ---------- work: one plate at a time, at its own width and side ---------- -->
+  <!-- ---------- work: the lead project large, the other four in a grid of two, each with a real figure ---------- -->
   <section class="section wrap" id="work" aria-labelledby="work-title">
-    <h2 id="work-title" class="t-head section-title" data-reveal><span>Selected work</span></h2>
-    <div class="scatter grid">
-      {
-        work.map((w, i) => (
-          <article class:list={['piece', place[i % place.length]]} data-reveal>
-            <h3 class="t-lead piece-title">
-              <a href={`/work/${w.id}/`} class="ul-link">{w.data.short}</a>
-            </h3>
-            <a href={`/work/${w.id}/`} class="frame" tabindex="-1" aria-hidden="true">
-              <Image
-                src={w.data.plate}
-                alt=""
-                widths={[480, 800, 1200]}
-                sizes={place[i % place.length] === 'p-right' ? '(max-width: 860px) 70vw, 32vw' : '(max-width: 860px) 100vw, 55vw'}
-              />
-            </a>
-            <div class="piece-text">
-              <p>{w.data.line}</p>
-              <p class="result">
-                {w.data.stat ? (
-                  <>
-                    <strong class="tnum">{w.data.stat.value}</strong> {w.data.stat.label}
-                  </>
-                ) : (
-                  'In progress, with no measurements yet.'
-                )}
-              </p>
-              <p class="t-small muted">
-                {w.data.org} · {w.data.dates}
-              </p>
-            </div>
-          </article>
-        ))
-      }
-      <div class="remark" data-reveal><Epigraph quote="work" /></div>
+    <div class="sec-head" data-reveal>
+      <h2 id="work-title" class="t-head">Selected work</h2>
+      <Epigraph quote="work" />
     </div>
+
+    <div class="work">
+      {
+        work.map((w, i) => {
+          const live = w.data.dates.includes('Present');
+          return (
+            <article class:list={['card', { 'card-lead': i === 0 }]} data-reveal>
+              <div class:list={['panel', { 'is-cover': w.data.figure.fit === 'cover' }]}>
+                <Image
+                  src={w.data.figure.src}
+                  alt=""
+                  widths={[480, 800, 1200, 1600]}
+                  sizes={i === 0 ? '(max-width: 860px) 100vw, 56vw' : '(max-width: 860px) 100vw, 46vw'}
+                />
+              </div>
+              <div class="card-text">
+                <p class="t-small muted">
+                  {live && <span class="dot" aria-hidden="true" />}
+                  {w.data.org} · {w.data.dates}
+                </p>
+                <h3 class="card-title">
+                  <a href={`/work/${w.id}/`} class="card-link">
+                    {w.data.short} <Icon name="arrowRight" />
+                  </a>
+                </h3>
+                <p>{w.data.line}</p>
+                {w.data.stat && (
+                  <p class="result">
+                    <strong class="tnum clay">{w.data.stat.value}</strong> {w.data.stat.label}
+                  </p>
+                )}
+                {w.data.stack && (
+                  <ul class="tags" aria-label="Stack">
+                    {w.data.stack.slice(0, 4).map((t) => (
+                      <li class="tag">{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+    <Scenery src={palmDrive} position="50% 45%" />
   </section>
 
-  <!-- ---------- about: side facts, a wide paragraph, then the record of where I work ---------- -->
+  <!-- ---------- about: the paragraph, with the three facts beside it ---------- -->
   <section class="section wrap" id="about" aria-labelledby="about-title">
-    <h2 id="about-title" class="t-head section-title" data-reveal><span>About</span></h2>
-    <div class="grid about-row" data-reveal>
+    <div class="sec-head" data-reveal>
+      <h2 id="about-title" class="t-head">About</h2>
+    </div>
+    <div class="grid about" data-reveal>
+      <p class="about-text">{person.about}</p>
       <dl class="facts">
         <div><dt class="t-small muted">Studying</dt><dd>B.S. Computer Science, Stanford, class of 2030</dd></div>
         <div><dt class="t-small muted">Based in</dt><dd>Palo Alto and Stanford, CA</dd></div>
         <div><dt class="t-small muted">Focus</dt><dd>Humanoid robots, autonomy, and learning</dd></div>
       </dl>
-      <p class="about-text">{person.about}</p>
     </div>
+  </section>
 
-    <div class="grid record-row" id="experience">
-      <div class="record-side" data-reveal>
-        <h3 class="t-lead">Experience</h3>
-        <Epigraph quote="experience" />
-      </div>
+  <!-- ---------- experience: now and before, side by side ---------- -->
+  <section class="section wrap" id="experience" aria-labelledby="experience-title">
+    <div class="sec-head" data-reveal>
+      <h2 id="experience-title" class="t-head">Experience</h2>
+      <Epigraph quote="experience" />
+    </div>
+    <div class="grid roles-grid">
       {
         [
           { label: 'Now', roles: now },
           { label: 'Before', roles: before },
         ].map((leg) => (
-          <div class="roles" data-reveal>
-            <h4 class="t-small muted leg">{leg.label}</h4>
+          <div class:list={['roles', { 'is-now': leg.label === 'Now' }]} data-reveal>
+            <h3 class="t-small muted leg">{leg.label}</h3>
             <ul>
               {leg.roles.map((r) => (
                 <li class="role">
@@ -137,26 +170,29 @@ const scholarly = papers.map((p) => ({
         ))
       }
     </div>
+    <Scenery src={arcade} />
   </section>
 
-  <!-- ---------- people: photographs placed in pairs, with empty ground around them ---------- -->
+  <!-- ---------- people: three photographs in a row, in their own colour ---------- -->
   <section class="section wrap" id="people" aria-labelledby="people-title">
-    <div class="grid people-head" data-reveal>
-      <h2 id="people-title" class="t-head">People I've met</h2>
-      <p class="t-body people-lede">Leaders in product and venture I have had the chance to meet.</p>
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2 id="people-title" class="t-head">People I've met</h2>
+        <p class="sec-lede">Leaders in product and venture I have had the chance to meet.</p>
+      </div>
+      <Epigraph quote="people" />
     </div>
-    <ul class="grid stagger">
+    <ul class="grid shots" data-reveal>
       {
-        people.map((p, i) => (
-          <li class:list={['shot', `s-${i + 1}`]} data-reveal>
+        people.map((p) => (
+          <li class="shot">
             <figure>
               <div class="shot-frame">
                 <Image
                   src={photo(p.photo)}
                   alt={`Harvey Phan with ${p.name}`}
                   widths={[360, 600, 900]}
-                  sizes="(max-width: 860px) 84vw, 36vw"
-                  class="duotone"
+                  sizes="(max-width: 860px) 100vw, 30vw"
                   style={`object-position:${p.focus}`}
                 />
               </div>
@@ -168,34 +204,24 @@ const scholarly = papers.map((p) => ({
           </li>
         ))
       }
-      <li class="shot-quote" data-reveal><Epigraph quote="people" /></li>
     </ul>
+    <Scenery src={library} />
   </section>
 
-  <!-- ---------- research: a statement, and the record pushed to the right ---------- -->
+  <!-- ---------- research: papers, awards, education and skills, in four groups ---------- -->
   <section class="section wrap" id="research" aria-labelledby="research-title">
-    <h2 id="research-title" class="t-head research-title" data-reveal>
-      <span class="indent">Research, awards</span>
-      <span>and education</span>
-    </h2>
-    <div class="grid research-body">
-      <div class="research-side" data-reveal>
-        <Epigraph quote="research" />
-        <figure class="cert">
-          <a href={immc.certificates[0].pdf} aria-label="IM²C 2025 Honorable Mention certificate (PDF)">
-            <Image src={certificate} alt="The 2025 IM²C Honorable Mention certificate." widths={[400, 700]} sizes="(max-width: 860px) 84vw, 28vw" class="duotone" />
-          </a>
-          <figcaption class="t-small muted">The 2025 IM²C Honorable Mention certificate.</figcaption>
-        </figure>
-      </div>
-      <div class="table" data-reveal>
-        <p class="t-small table-name">Record</p>
-        {
-          record.map((group) => (
-            <ul class="group">
-              {group.map((row) => (
+    <div class="sec-head" data-reveal>
+      <h2 id="research-title" class="t-head">Research, awards and education</h2>
+      <Epigraph quote="research" />
+    </div>
+    <div class="grid record" data-reveal>
+      {
+        record.map((group) => (
+          <div class="group">
+            <h3 class="group-title">{group.title}</h3>
+            <ul>
+              {group.rows.map((row) => (
                 <li class="row">
-                  <span class="kind t-small muted">{row.kind}</span>
                   <span class="item">
                     {row.href ? (
                       <a class="ul-link" href={row.href}>
@@ -206,16 +232,18 @@ const scholarly = papers.map((p) => ({
                     )}
                     {row.note && <span class="note">{row.note}</span>}
                   </span>
-                  <span class="value t-small tnum">
-                    {row.value}
-                    {row.href && <Icon name="arrowUpRight" />}
-                  </span>
+                  {row.value && (
+                    <span class="value t-small tnum">
+                      {row.value}
+                      {row.href && <Icon name="arrowUpRight" />}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
-          ))
-        }
-      </div>
+          </div>
+        ))
+      }
     </div>
   </section>
 </Base>
@@ -223,204 +251,202 @@ const scholarly = papers.map((p) => ({
 <style>
   /* ---------- work ---------- */
 
-  .scatter {
-    row-gap: clamp(96px, 24vh, 260px);
-    align-items: start;
+  .work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 5vw, 80px) var(--col-gap);
   }
 
-  .piece {
+  .card {
+    position: relative;
     display: grid;
-    gap: 14px;
+    gap: 20px;
     align-content: start;
   }
 
-  .piece-title {
+  /* The lead project spans the row: its figure on the left, its text beside it. */
+  .card-lead {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+
+  .card-text {
+    display: grid;
+    gap: 8px;
+    max-width: 52ch;
+  }
+
+  .card-text .tags {
+    margin-top: 8px;
+  }
+
+  .card-title {
+    margin-top: 2px;
+    font-size: var(--step-lead);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
     font-weight: 500;
   }
 
-  .frame {
-    display: block;
-    overflow: hidden;
-    background: var(--paper);
+  .card-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-fade) var(--ease);
   }
 
-  .frame :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.1s var(--ease);
+  .card-link :global(.icon) {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    vertical-align: -0.04em;
+    margin-left: 2px;
+    transition: transform var(--dur-move) var(--ease);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .piece:hover .frame :global(img) {
-      transform: scale(1.035);
-    }
-  }
-
-  .piece-text {
-    display: grid;
-    gap: 6px;
-    max-width: 58ch;
+  /* The whole card is the link's target. */
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
   .result strong {
     font-weight: 600;
   }
 
-  .p-left {
-    grid-column: 1 / 7;
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .panel :global(img) {
+      transform: scale(1.02);
+    }
 
-  .p-left .frame {
-    aspect-ratio: 3 / 2;
-  }
+    .card:hover .card-link {
+      text-decoration-color: currentColor;
+    }
 
-  .p-right {
-    grid-column: 9 / 13;
-  }
-
-  .p-right .frame {
-    aspect-ratio: 4 / 5;
-  }
-
-  .p-inset {
-    grid-column: 3 / 10;
-  }
-
-  .p-inset .frame {
-    aspect-ratio: 16 / 9;
-  }
-
-  /* The narrow right-hand plate starts 80px above where the plate to its left ends. */
-  .p-left + .p-right {
-    grid-row: span 1;
-    margin-top: calc((100vw - 2 * var(--margin)) * 0.5 * 0.6667 - 24px);
-  }
-
-  .scatter > :nth-child(1),
-  .scatter > :nth-child(2) {
-    grid-row: 1;
-  }
-
-  .scatter > :nth-child(4),
-  .scatter > :nth-child(5) {
-    grid-row: 3;
-  }
-
-  .remark {
-    grid-row: 1;
-    grid-column: 2 / 6;
-    align-self: end;
-    margin-bottom: 4vh;
+    .card:hover .card-link :global(.icon) {
+      transform: translateX(3px);
+    }
   }
 
   /* ---------- about ---------- */
 
-  .about-row {
+  .about {
     align-items: start;
+    row-gap: 40px;
+  }
+
+  .about-text {
+    grid-column: 1 / 9;
+    font-size: var(--step-lead);
+    line-height: 1.4;
+    letter-spacing: -0.012em;
   }
 
   .facts {
-    grid-column: 1 / 4;
+    grid-column: 10 / 13;
     display: grid;
     gap: 20px;
+  }
+
+  .facts > div {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
 
   .facts dd {
     margin-top: 2px;
   }
 
-  .about-text {
-    grid-column: 5 / 12;
-    font-size: var(--step-lead);
-    line-height: 1.38;
-    letter-spacing: -0.012em;
-  }
+  /* ---------- experience ---------- */
 
-  .record-row {
-    margin-top: clamp(80px, 9vw, 140px);
+  .roles-grid {
     align-items: start;
-  }
-
-  .record-side {
-    grid-column: 1 / 4;
-    display: grid;
-    gap: 28px;
-  }
-
-  /* In the narrow side column the Specter line drops to the body size so it keeps whole words. */
-  .record-side :global(.quote p) {
-    font-size: var(--step-body);
-    line-height: 1.45;
+    row-gap: 48px;
   }
 
   .roles {
-    grid-column: span 4;
-  }
-
-  .roles:first-of-type {
-    grid-column: 5 / 9;
-  }
-
-  .roles:last-of-type {
-    grid-column: 9 / 13;
+    grid-column: span 6;
   }
 
   .leg {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+    font-weight: 500;
   }
 
+  /* A fine line runs down each column with a dot at every role: clay while it is current. */
   .roles ul {
     display: grid;
-    gap: 26px;
+    gap: 28px;
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
   }
 
   .role {
+    position: relative;
     display: grid;
     gap: 2px;
+    max-width: 56ch;
+  }
+
+  .role::before {
+    content: '';
+    position: absolute;
+    left: -29.5px;
+    top: 0.5em;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--muted);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .is-now .role::before {
+    border-color: var(--clay);
+    background: var(--clay);
   }
 
   .role-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 16px;
+    gap: 2px 16px;
   }
 
   .role-head .tnum {
     white-space: nowrap;
   }
 
+  .role .aside {
+    color: var(--muted);
+  }
+
   .role .link {
-    min-height: 32px;
+    min-height: 36px;
+    justify-self: start;
   }
 
   /* ---------- people ---------- */
 
-  .people-head {
-    align-items: end;
-    margin-bottom: clamp(48px, 6vw, 88px);
+  .shots {
+    row-gap: 40px;
   }
 
-  .people-head h2 {
-    grid-column: 1 / 8;
-  }
-
-  .people-lede {
-    grid-column: 9 / 13;
-  }
-
-  .stagger {
-    align-items: start;
-    row-gap: clamp(64px, 18vh, 200px);
+  .shot {
+    grid-column: span 4;
   }
 
   .shot figure {
     display: grid;
-    gap: 10px;
+    gap: 12px;
   }
 
   .shot-frame {
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     background: var(--paper);
   }
@@ -429,146 +455,52 @@ const scholarly = papers.map((p) => ({
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: filter 0.6s var(--ease);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .shot:hover .shot-frame :global(img) {
-      filter: none;
-    }
   }
 
   .shot figcaption {
     display: grid;
   }
 
-  .s-1 {
-    grid-column: 1 / 5;
-    grid-row: 1;
-  }
-
-  .s-1 .shot-frame {
-    aspect-ratio: 3 / 4;
-  }
-
-  .s-2 {
-    grid-column: 7 / 13;
-    grid-row: 1;
-    margin-top: 30vh;
-  }
-
-  .s-2 .shot-frame {
-    aspect-ratio: 5 / 4;
-  }
-
-  .s-3 {
-    grid-column: 6 / 10;
-    grid-row: 2;
-  }
-
-  .s-3 .shot-frame {
-    aspect-ratio: 4 / 5;
-  }
-
-  .shot-quote {
-    grid-column: 2 / 5;
-    grid-row: 2;
-    align-self: end;
-  }
-
   /* ---------- research ---------- */
 
-  .research-title {
-    display: grid;
-    line-height: 0.98;
-    margin-bottom: clamp(56px, 6.6vw, 96px);
-  }
-
-  .research-title .indent {
-    padding-left: 3vw;
-  }
-
-  .research-body {
-    align-items: stretch;
-  }
-
-  .research-side {
-    grid-column: 1 / 5;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
-  }
-
-  .cert {
-    display: grid;
-    gap: 10px;
-  }
-
-  .cert a {
-    display: block;
-    overflow: hidden;
-  }
-
-  .cert :global(img) {
-    width: 100%;
-    height: auto;
-    transition: transform 0.9s var(--ease);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .cert a:hover :global(img) {
-      transform: scale(1.03);
-    }
-  }
-
-  .table {
-    grid-column: 7 / 13;
-    display: grid;
-    grid-template-columns: auto;
-    position: relative;
-  }
-
-  .table-name {
-    position: absolute;
-    top: 3px;
-    right: calc(100% + var(--col-gap));
-    color: var(--muted);
+  .record {
+    align-items: start;
+    row-gap: clamp(40px, 4vw, 64px);
   }
 
   .group {
-    display: grid;
-    gap: 22px;
+    grid-column: span 6;
   }
 
-  .group + .group {
-    margin-top: 44px;
+  .group-title {
+    margin-bottom: 10px;
+    font-size: var(--step-small);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .group ul {
+    display: grid;
   }
 
   .row {
     display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 4px 20px;
     align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
   }
 
   .item {
     display: grid;
-    gap: 4px;
+    gap: 2px;
     font-weight: 500;
+    max-width: 56ch;
   }
 
   .note {
     font-weight: 400;
-    color: var(--muted);
-    font-size: var(--step-body);
-  }
-
-  .note {
-    max-width: 52ch;
-  }
-
-  .role .aside {
     color: var(--muted);
   }
 
@@ -576,8 +508,7 @@ const scholarly = papers.map((p) => ({
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    justify-content: flex-end;
-    min-width: 3.5rem;
+    color: var(--clay);
   }
 
   .value :global(.icon) {
@@ -585,114 +516,33 @@ const scholarly = papers.map((p) => ({
     height: 14px;
   }
 
-  /* ---------- phones and tablets: one column, widths and sides alternate ---------- */
+  /* ---------- phones and tablets: one column ---------- */
 
   @media (max-width: 860px) {
-    .scatter {
-      row-gap: 72px;
+    .work {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .scatter > *,
-    .stagger > * {
-      grid-row: auto !important;
-      margin-top: 0 !important;
+    .card-lead {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 20px;
     }
 
-    .p-left,
-    .p-inset {
-      grid-column: 1 / -1;
-    }
-
-    .p-right {
-      grid-column: 5 / -1;
-    }
-
-    .scatter > :nth-child(4) {
-      grid-column: 1 / 11;
-    }
-
-    .remark {
-      grid-column: 1 / -1;
-      order: 2;
-      margin: 0;
-    }
-
-    .scatter > :nth-child(1) {
-      order: 1;
-    }
-
-    .scatter > :nth-child(n + 2):not(.remark) {
-      order: 3;
-    }
-
-    .facts,
     .about-text,
-    .record-side,
-    .roles:first-of-type,
-    .roles:last-of-type,
-    .people-head h2,
-    .people-lede,
-    .research-side,
-    .table {
+    .facts,
+    .roles,
+    .shot,
+    .group {
       grid-column: 1 / -1;
-    }
-
-    .about-text {
-      order: -1;
-      margin-bottom: 36px;
     }
 
     .facts {
       grid-template-columns: 1fr 1fr;
+      gap: 20px var(--col-gap);
     }
 
-    .record-row {
-      row-gap: 48px;
-    }
-
-    .people-lede {
-      margin-top: 16px;
-    }
-
-    .stagger {
-      row-gap: 64px;
-    }
-
-    .s-1 {
-      grid-column: 1 / 10;
-    }
-
-    .s-2 {
-      grid-column: 3 / -1;
-    }
-
-    .s-3 {
-      grid-column: 1 / 8;
-    }
-
-    .shot-quote {
-      grid-column: 1 / -1;
-    }
-
-    .research-title .indent {
-      padding-left: 0;
-    }
-
-    .research-side {
-      order: 2;
-      margin-top: 56px;
-    }
-
-    .table-name {
-      display: none;
-    }
-
-    .row {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .kind {
-      grid-column: 1 / -1;
+    .shot-frame {
+      aspect-ratio: 4 / 3;
     }
   }
 </style>

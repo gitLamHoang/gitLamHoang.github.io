@@ -12,11 +12,8 @@ const work = defineCollection({
         title: z.string(),
         /** Short title for the home page list and the write-up heading; two lines at most on a phone. */
         short: z.string().max(34),
-        /** One line under the project's plate on the home page. */
+        /** One line under the project's figure on the home page. */
         line: z.string(),
-        /** The project's engraved plate (generated art, cobalt on cream). */
-        plate: image(),
-        plateAlt: z.string(),
         summary: z.string(),
         /** Organization the work was done for or with; shown as the entry's kicker. */
         org: z.string(),
@@ -40,6 +37,7 @@ const work = defineCollection({
         /** Short technical facts shown as a spec sheet. */
         specs: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
         links: z.array(link).default([]),
+        /** A real figure from the work: shown on the home card, the write-up head and the pager. */
         figure: z
           .object({
             src: image(),
@@ -48,8 +46,7 @@ const work = defineCollection({
             href: z.url().optional(),
             /** cover crops to the frame from the top; contain shows the whole image (for wide charts). */
             fit: z.enum(['cover', 'contain']).default('cover'),
-          })
-          .optional(),
+          }),
         /** Where each fact came from. Not rendered. */
         sources: z.array(z.string()).min(1),
       })

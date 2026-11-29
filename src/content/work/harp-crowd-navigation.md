@@ -2,8 +2,6 @@
 title: Predictive crowd navigation for a humanoid robot
 short: 'Crowd navigation for a humanoid'
 line: 'A game-theoretic planner that steers HARP''s Unitree G1 through people, five times a second.'
-plate: ../../assets/art/plate-harp.jpg
-plateAlt: 'An etching of a small humanoid robot walking a dotted waypoint path through students under sandstone arcades.'
 summary: A LiDAR-to-velocity avoidance layer for HARP's walking Unitree G1, with tracking, crowd forecasting, and a game-theoretic planner that steers through people in simulation.
 org: HARP, Stanford Student Robotics
 role: Software Engineer Lead, Human Perception & Social Interaction Team

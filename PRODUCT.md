@@ -21,7 +21,7 @@ Harvey Phan's portfolio. It shows his robotics and AI work to robotics companies
 
 ## Positioning
 
-Minimal, quiet and exact, like an antique engraved print: one Stanford etching with Harvey's G1 walking a waypoint route on the Quad (the same waypoint model as his HARP PRs), his name set as the print's title, and every project as its own plate in the same ink. Numbers on the home page are headline results; each write-up states the result and its main limit on one quiet line.
+Minimal, quiet and exact, like an antique engraved print: one Stanford etching with Harvey's G1 walking a waypoint route on the Quad (the same waypoint model as his HARP PRs), his name set as the print's title, and every project shown by a real figure from its own work. Numbers on the home page are headline results; each write-up states the result and its main limit on one quiet line.
 
 ## Operating Context
 
@@ -34,7 +34,8 @@ Minimal, quiet and exact, like an antique engraved print: one Stanford etching w
 - Pages: home, one write-up per project (`/work/<slug>`), 404. Command palette (⌘K), light only (decided 2026-11-28), print-as-CV stylesheet, per-project link-preview cards captured from the pages (`scripts/og.mjs`).
 - Interactive piece: the hero's G1 walks HARP's waypoint model (`src/lib/route-model.ts`); clicking or tapping the lawn gives it a new waypoint.
 - Decided 2026-11-28: the HARP replay video, the crowd lab page and the run explorer are removed; the HARP write-up shows a still from the recorded run instead.
-- Decided 2026-11-28: home order is Work, About (with Experience, Stanford Movement Lab first), People I've met, then Research, awards and education. Projects on the home page show a plate, one line and the headline number; the Claim / Result / Limit blocks are gone, and the limit stays as one quiet line on each write-up.
+- Decided 2026-11-28: home order is Work, About, Experience (Stanford Movement Lab first), People I've met, then Research, awards and education. Projects on the home page show a real figure from the work, one line, the headline number and a few stack tags; the Claim / Result / Limit blocks are gone, and the limit stays as one quiet line on each write-up.
+- Decided 2026-11-28 (Harvey): AI-drawn project pictures read as too abstract, so projects show their own figures; photographs are never recoloured; no negative wording such as "no measurements yet" on the home page; add a second elegant colour (clay) and small details.
 - Stanford Movement Lab entry (Harvey, 2026-11-28): Humanoid Robots Researcher, Nov 2026 - Present, "Mentored by Takara Truong", "Working on: Reinforcement Learning and Diffusion". No description until Harvey writes one.
 - Static output only; no backend, CMS, analytics, contact form, or blog.
 

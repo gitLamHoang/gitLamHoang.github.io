@@ -1,0 +1,40 @@
+---
+// A strip of Stanford landscape between two sections, etched in the hero's ink and faded into the
+// page on every edge, so the page walks across campus as it scrolls: Palm Drive, the Quad's
+// arcade, Green Library, and the Dish at the foot of the page.
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  /** Which part of the etching stays in view when the strip crops it. */
+  position?: string;
+}
+
+const { src, position = '50% 62%' } = Astro.props;
+---
+
+<figure class="scenery" aria-hidden="true" data-reveal>
+  <Image src={src} alt="" widths={[768, 1200, 1536]} sizes="100vw" style={`object-position:${position}`} />
+</figure>
+
+<style>
+  /* The strip runs edge to edge and stands in for the gap before the next section. */
+  .scenery {
+    margin: clamp(48px, 5vw, 88px) calc(-1 * var(--margin)) calc(clamp(12px, 1.6vw, 28px) - var(--section));
+    height: clamp(180px, 32vw, 460px);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .scenery :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media print {
+    .scenery {
+      display: none;
+    }
+  }
+</style>

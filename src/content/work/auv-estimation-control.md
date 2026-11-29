@@ -2,8 +2,6 @@
 title: Physics-based EKF and control for an AUV
 short: 'Physics-based EKF for an AUV'
 line: 'A filter and controller built on the underwater equations of motion for Stanford''s eight-thruster sub.'
-plate: ../../assets/art/plate-auv.jpg
-plateAlt: 'An etching of an eight-thruster underwater vehicle hovering in a pool near a gate.'
 summary: A custom extended Kalman filter and model-based control for Stanford RoboSub's eight-thruster AUV, built on the vehicle's underwater equations of motion instead of a constant-velocity guess.
 org: Stanford AUV, Stanford Student Robotics
 role: Software Engineer
@@ -12,8 +10,8 @@ order: 2
 overview: Stanford Student Robotics' RoboSub team builds an eight-thruster autonomous underwater vehicle that runs ROS 2 Humble on a Jetson AGX Orin. Each tick, an Xsens IMU, a Doppler velocity log (DVL), a depth sensor, and a camera heading correction feed an EKF; six PID loops compare its estimate with the mission's desired pose at 60 Hz; and a pseudo-inverse splits the resulting wrench across the eight thrusters. Today both the filter and the controller treat the sub as a body with no water physics.
 contribution: I'm building the water physics into both. I'm deriving the vehicle's underwater equations of motion after Fossen, writing a custom EKF whose prediction step integrates them from the commanded thrust, fitting the hydrodynamic coefficients from logged runs, and adding model-based control on top of the PID. Before this I traced the whole sense-to-thruster pipeline from source and wrote the mission route for the team's 1 November pool test.
 claim: A filter and controller that know how the sub moves through water should drift less between DVL updates and track the mission more closely than a constant-velocity filter and six independent PID loops.
-result: 'No measurements yet. Reading the source found what the project fixes: the filter predicts with no thrust, drag, or added mass; the IMU''s turn rate is never used; the PID''s D term subtracts a body-frame velocity from a world-frame one; and the simulator''s hydrodynamic coefficients are unsourced guesses.'
-limit: In progress. The derivation and the new filter are being written, and nothing has run in simulation or on the vehicle, so there is no drift or tracking result yet. Every finding above comes from reading code, not from a bag or a pool run.
+result: 'Reading the source pinned down what the project fixes: the filter predicts with no thrust, drag, or added mass; the IMU''s turn rate is never used; the PID''s D term subtracts a body-frame velocity from a world-frame one; and the simulator''s hydrodynamic coefficients are unsourced guesses.'
+limit: The derivation and the new filter are still being written and have not yet run in simulation or on the vehicle. Every finding above comes from reading the code, not from a bag or a pool run.
 stack: [Python, ROS 2, NumPy, Gazebo]
 method:
   - "Models the sub with Fossen's marine-craft equations, M ν̇ + C(ν)ν + D(ν)ν + g(η) = τ: rigid-body and added-mass inertia, drag, Coriolis terms, and buoyancy, in the repository's x-forward, y-left, z-up frames."
@@ -80,6 +78,6 @@ localization stress-test mission, bagged before and after.
 
 ## Where it stands
 
-The work is in progress. No new filter or controller has run in simulation or on the vehicle, so
-there is no result to report yet. The findings above come from reading the code, and each needs a
-bag or bench check before it is relied on.
+The derivation and the new filter are being written now, and they go through the checks above in that
+order: offline against the code and the simulator first, then pool runs. The findings so far come from reading the code,
+and each gets a bag or bench check before it is relied on.

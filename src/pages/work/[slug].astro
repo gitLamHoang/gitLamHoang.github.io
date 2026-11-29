@@ -23,14 +23,14 @@ interface Props {
 }
 
 const { entry, prev, next } = Astro.props;
-const { short, summary, org, role, dates, stack, overview, contribution, method, result, stat, limit, specs, links, figure, plate, plateAlt } =
+const { short, summary, org, role, dates, stack, overview, contribution, result, stat, limit, specs, links, figure } =
   entry.data;
 const { Content } = await render(entry);
 ---
 
 <Base title={short} description={summary} image={`/og/${entry.id}.png`}>
   <article class="project">
-    <!-- ---------- the title, the facts, and the project's plate ---------- -->
+    <!-- ---------- the title, the facts, and a real figure from the work ---------- -->
     <header class="sheet">
       <div class="head-text" data-reveal>
         <h1 class="t-head">{short}</h1>
@@ -42,8 +42,19 @@ const { Content } = await render(entry);
           {stack && <div><dt class="t-small muted">Stack</dt><dd>{stack.join(', ')}</dd></div>}
         </dl>
       </div>
-      <figure class="head-plate">
-        <Image src={plate} alt={plateAlt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 58vw" loading="eager" />
+      <figure class="head-figure">
+        <div class:list={['head-panel', { 'is-tall': figure.src.height > figure.src.width }]}>
+          {
+            figure.href ? (
+              <a href={figure.href}>
+                <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 860px) 100vw, 58vw" loading="eager" />
+              </a>
+            ) : (
+              <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 860px) 100vw, 58vw" loading="eager" />
+            )
+          }
+        </div>
+        <figcaption class="t-small muted">{figure.caption}</figcaption>
       </figure>
     </header>
 
@@ -80,38 +91,6 @@ const { Content } = await render(entry);
       </div>
     </section>
 
-    {
-      method && (
-        <section class="wrap grid section how" aria-labelledby="how-title">
-          <h2 id="how-title" class="t-lead strong how-title" data-reveal>
-            <span>How it was built</span>
-          </h2>
-          <ul class="how-list" data-reveal>
-            {method.map((m) => (
-              <li>{m}</li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      figure && (
-        <figure class="wrap section shot" data-reveal>
-          <div class="shot-frame">
-            {figure.href ? (
-              <a href={figure.href}>
-                <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 1440px) 100vw, 1376px" />
-              </a>
-            ) : (
-              <Image src={figure.src} alt={figure.alt} widths={[640, 960, 1400, 1800]} sizes="(max-width: 1440px) 100vw, 1376px" />
-            )}
-          </div>
-          <figcaption class="t-small muted">{figure.caption}</figcaption>
-        </figure>
-      )
-    }
-
     <!-- ---------- the long write-up ---------- -->
     <section class="wrap grid section" aria-label="Write-up">
       <div class="prose">
@@ -144,7 +123,7 @@ const { Content } = await render(entry);
         ].map(({ e, rel, label }) => (
           <a class:list={['pager-link', rel]} href={`/work/${e.id}/`} rel={rel}>
             <span class="pager-plate">
-              <Image src={e.data.plate} alt="" widths={[320, 560]} sizes="(max-width: 860px) 40vw, 16vw" />
+              <Image src={e.data.figure.src} alt="" widths={[320, 560]} sizes="(max-width: 860px) 40vw, 16vw" />
             </span>
             <span class="pager-text">
               <span class="t-small muted">{label}</span>
@@ -168,7 +147,7 @@ const { Content } = await render(entry);
     display: grid;
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     margin: 0 var(--edge);
-    min-height: min(calc(100svh - 112px), 940px);
+    min-height: clamp(520px, calc(100svh - 160px), 760px);
     border-radius: var(--radius-card);
     background: var(--paper);
     overflow: hidden;
@@ -177,7 +156,7 @@ const { Content } = await render(entry);
   .head-text {
     display: grid;
     gap: 24px;
-    align-content: end;
+    align-content: center;
     padding: clamp(32px, 4vw, 64px) var(--gut);
   }
 
@@ -196,30 +175,50 @@ const { Content } = await render(entry);
     margin-top: 2px;
   }
 
-  .head-plate {
-    position: relative;
-    overflow: hidden;
+  /* The figure sits whole on the sheet, with its caption beneath; a tall screen crops from its top. */
+  .head-figure {
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 48px) var(--gut) clamp(24px, 3vw, 48px) 0;
   }
 
-  .head-plate :global(img) {
-    position: absolute;
-    inset: 0;
+  .head-panel :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(60vh, 600px);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .head-panel.is-tall {
+    height: min(60vh, 600px);
+  }
+
+  .head-panel.is-tall :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .head-plate :global(img) {
-      animation: settle 2.2s var(--ease) both;
+    .head-panel :global(img) {
+      animation: settle 1.4s var(--ease) both;
     }
   }
 
   @keyframes settle {
     from {
-      transform: scale(1.05);
+      transform: translateY(12px);
       opacity: 0;
     }
+  }
+
+  .head-figure figcaption {
+    max-width: 68ch;
   }
 
   /* ---------- the project and my part ---------- */
@@ -257,6 +256,7 @@ const { Content } = await render(entry);
 
   .stat {
     grid-column: 1 / 5;
+    color: var(--clay);
     font-size: clamp(4rem, 2rem + 7vw, 9.5rem);
     font-weight: 500;
     line-height: 0.82;
@@ -272,50 +272,6 @@ const { Content } = await render(entry);
 
   .limit {
     margin-top: 6px;
-  }
-
-  /* ---------- method ---------- */
-
-  .how {
-    align-items: start;
-  }
-
-  .how-title {
-    grid-column: 1 / 4;
-  }
-
-  .how-list {
-    grid-column: 5 / 12;
-    display: grid;
-    gap: 18px;
-    max-width: 68ch;
-    list-style: disc;
-    padding-left: 1.1em;
-  }
-
-  .how-list li::marker {
-    color: var(--muted);
-  }
-
-  /* ---------- figure ---------- */
-
-  .shot {
-    display: grid;
-    gap: 12px;
-  }
-
-  .shot-frame {
-    overflow: hidden;
-    background: var(--paper);
-  }
-
-  .shot-frame :global(img) {
-    width: 100%;
-    height: auto;
-  }
-
-  .shot figcaption {
-    max-width: 72ch;
   }
 
   /* ---------- prose ---------- */
@@ -460,6 +416,7 @@ const { Content } = await render(entry);
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 0;
     transition: transform 0.9s var(--ease);
   }
 
@@ -486,8 +443,12 @@ const { Content } = await render(entry);
       min-height: 0;
     }
 
-    .head-plate {
-      order: -1;
+    .head-figure {
+      padding: 0 var(--gut) var(--gut);
+    }
+
+    .head-panel.is-tall {
+      height: auto;
       aspect-ratio: 4 / 3;
     }
 
@@ -495,8 +456,6 @@ const { Content } = await render(entry);
     .story-text,
     .stat,
     .outcome-text,
-    .how-title,
-    .how-list,
     .prose,
     .sources {
       grid-column: 1 / -1;
@@ -509,10 +468,6 @@ const { Content } = await render(entry);
 
     .outcome {
       row-gap: 20px;
-    }
-
-    .how-title {
-      margin-bottom: 20px;
     }
 
     .sources {
