@@ -51,15 +51,16 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* The close is the page itself too: a fine rule, the columns, the Dish edge to edge, the name. */
   .site-foot {
-    margin: var(--section) var(--edge) var(--edge);
-    padding: clamp(32px, 3.4vw, 52px) var(--gut) 20px;
-    border-radius: var(--radius-card);
-    background: var(--paper);
+    margin-top: var(--section);
+    padding: 0 var(--margin) 20px;
     overflow: hidden;
   }
 
   .cols {
+    padding-top: clamp(20px, 2vw, 28px);
+    border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 32px var(--col-gap);
@@ -90,10 +91,11 @@ const year = new Date().getFullYear();
     justify-self: end;
   }
 
-  /* The Dish runs edge to edge of the card, its sky fading into the paper. */
+  /* The Dish runs edge to edge; its sky is the page's own paper and its hills fade into the name. */
   .foot-art {
-    margin: clamp(24px, 3vw, 48px) calc(-1 * var(--gut)) 0;
+    margin: clamp(24px, 3vw, 48px) calc(-1 * var(--margin)) 0;
     height: clamp(220px, 30vw, 440px);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent);
   }
 
   .foot-art :global(img) {

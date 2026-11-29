@@ -251,6 +251,11 @@ const scholarly = papers.map((p) => ({
 <style>
   /* ---------- work ---------- */
 
+  /* The first section follows the name closely: the name is its title line. */
+  #work {
+    padding-top: clamp(40px, 4.5vw, 72px);
+  }
+
   .work {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

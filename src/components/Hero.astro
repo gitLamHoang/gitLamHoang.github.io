@@ -191,17 +191,14 @@ import { contact, person } from '../data/profile';
 </script>
 
 <style>
+  /* The hero is the page itself: no card, the etching fades straight into the ground. */
   .hero {
     position: relative;
-    margin: var(--edge) var(--edge) 0;
-    height: calc(100svh - var(--edge));
+    height: 100svh;
     min-height: 640px;
     max-height: 1180px;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    border-radius: var(--radius-card);
-    background: var(--paper);
-    overflow: hidden;
     isolation: isolate;
   }
 
@@ -311,7 +308,7 @@ import { contact, person } from '../data/profile';
     position: absolute;
     z-index: 2;
     top: calc(var(--edge) + 20px + 44px + clamp(36px, 8vh, 104px));
-    left: var(--gut);
+    left: var(--margin);
     max-width: min(30ch, 34vw);
   }
 
@@ -355,7 +352,7 @@ import { contact, person } from '../data/profile';
     display: flex;
     justify-content: space-between;
     gap: 0.22em;
-    padding: clamp(10px, 1.4vw, 22px) var(--gut) 0;
+    padding: clamp(10px, 1.4vw, 22px) var(--margin) 0;
     /* fitted so "Harvey Phan" runs margin to margin on one line */
     font-size: calc((100vw - 2 * var(--margin)) * 0.1822);
     font-weight: 500;
@@ -364,11 +361,11 @@ import { contact, person } from '../data/profile';
     white-space: nowrap;
   }
 
+  /* Each line is a mask for the rise; its padding holds the descender of the y. */
   .line {
     display: block;
     overflow: hidden;
     padding-bottom: 0.2em;
-    margin-bottom: -0.03em;
   }
 
   .line > span {
@@ -440,7 +437,7 @@ import { contact, person } from '../data/profile';
       position: static;
       grid-row: 3;
       max-width: none;
-      padding: 18px var(--gut) calc(var(--gut) + 4px);
+      padding: 18px var(--margin) 8px;
     }
 
     .lede {

@@ -36,7 +36,7 @@
   --gut: clamp(20px, 2.6vw, 40px);
   --margin: calc(var(--edge) + var(--gut));
   --col-gap: clamp(16px, 1.8vw, 28px);
-  --section: clamp(88px, 9vw, 144px);
+  --section: clamp(72px, 7.5vw, 120px);
 
   --radius-md: 10px;
   --radius-lg: 16px;
