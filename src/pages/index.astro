@@ -92,7 +92,7 @@ const scholarly = papers.map((p) => ({
                     <span>{w.data.stat.label}</span>
                   </p>
                 )}
-                <dl class="entry-meta t-small">
+                <dl class="entry-meta">
                   <div>
                     <dt class="muted">Organization</dt>
                     <dd>{w.data.org}</dd>
@@ -304,13 +304,13 @@ const scholarly = papers.map((p) => ({
     color: var(--muted);
   }
 
-  /* The headline number in gold, with what it counts beside it. */
+  /* The headline number in gold, with what it counts beside it, centred on the number. */
   .entry-stat {
     display: grid;
-    grid-template-columns: auto minmax(0, 34ch);
+    grid-template-columns: auto minmax(0, 32ch);
     justify-content: start;
-    align-items: baseline;
-    gap: 4px 18px;
+    align-items: center;
+    gap: 6px 20px;
     margin-top: 6px;
   }
 
@@ -324,26 +324,44 @@ const scholarly = papers.map((p) => ({
   }
 
   .entry-stat span {
-    font-size: var(--step-small);
-    line-height: 1.45;
+    font-size: var(--step-body);
+    line-height: 1.4;
   }
 
-  /* Who it was for, in three short columns. */
+  /* Who it was for, as a short spec sheet: a quiet label, then the value in full text size. */
   .entry-meta {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 12px var(--col-gap);
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px 28px;
     margin-top: 10px;
-    padding-top: 16px;
+    padding-top: 18px;
     border-top: 1px solid var(--border);
   }
 
+  .entry-meta div {
+    display: contents;
+  }
+
+  .entry-meta dt {
+    font-size: var(--step-small);
+    line-height: 1.5;
+  }
+
   .entry-meta dd {
-    margin-top: 2px;
+    font-size: var(--step-body);
+    line-height: 1.45;
   }
 
   .entry .tags {
-    margin-top: 2px;
+    margin-top: 4px;
+    gap: 8px;
+  }
+
+  .entry .tag {
+    min-height: 30px;
+    padding: 0 12px;
+    font-size: 0.9375rem;
   }
 
   .entry-link {
@@ -582,12 +600,7 @@ const scholarly = papers.map((p) => ({
     }
 
     .entry-meta {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .entry-meta div:nth-child(2) {
-      grid-column: 1 / -1;
-      order: 1;
+      column-gap: 18px;
     }
 
     .about-text,
