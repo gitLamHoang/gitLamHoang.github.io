@@ -14,8 +14,11 @@
   --accent: #ec5a36;
   --accent-press: #f2734f;
   --on-accent: #0b1430;
-  /* the second ink, gold: measured numbers and the marks of work in progress */
+  /* the second ink, gold: measured numbers, section titles and the marks of work in progress */
   --clay: #e2b357;
+  /* heading inks: moonlight blue for project and sub-section titles, coral for small group labels */
+  --sky: #a9c1ff;
+  --coral: #f2876a;
 
   /* names the command palette still reads */
   --text: var(--ink);

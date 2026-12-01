@@ -99,7 +99,7 @@ const { Content } = await render(entry);
       {
         links.length > 0 && (
           <aside class="sources" aria-labelledby="links-title">
-            <h2 id="links-title" class="t-small muted">Links</h2>
+            <h2 id="links-title" class="t-small">Links</h2>
             <ul>
               {links.map((l) => (
                 <li>
@@ -240,6 +240,10 @@ const { Content } = await render(entry);
     max-width: 68ch;
   }
 
+  .story-text h2 {
+    color: var(--sky);
+  }
+
   .story-text h2 + p {
     margin-bottom: 26px;
   }
@@ -282,6 +286,7 @@ const { Content } = await render(entry);
     font-size: var(--step-lead);
     font-weight: 600;
     letter-spacing: -0.012em;
+    color: var(--sky);
   }
 
   .prose :global(h2:first-child) {
@@ -365,7 +370,8 @@ const { Content } = await render(entry);
 
   .sources h2 {
     margin-bottom: 10px;
-    font-weight: 500;
+    font-weight: 600;
+    color: var(--coral);
   }
 
   .sources ul {
