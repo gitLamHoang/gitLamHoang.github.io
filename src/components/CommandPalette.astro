@@ -41,7 +41,7 @@ const items: Item[] = [
   { group: 'Demos', label: 'NYC taxi demand explorer', hint: 'External demo', href: 'https://gitlamhoang.github.io/nyc-mobility-intelligence/', keywords: 'map forecast' },
   { group: 'Demos', label: 'Pharmaceutical date review workspace', hint: 'External demo', href: 'https://gitlamhoang.github.io/pharma-ocr-date-rag/', keywords: 'pfizer ocr' },
   { group: 'Actions', label: 'Copy email address', hint: contact.email, action: 'copy-email', keywords: 'mail' },
-  { group: 'Actions', label: "Download Harvey Phan's Resume", hint: 'PDF', action: 'resume', keywords: 'cv pdf' },
+  { group: 'Actions', label: "View Harvey Phan's Resume", hint: 'Opens in a new tab', action: 'resume', keywords: 'cv pdf download' },
   { group: 'Actions', label: 'Open GitHub', hint: 'github.com/gitLamHoang', href: contact.github, keywords: 'code' },
   { group: 'Actions', label: 'Open LinkedIn', hint: 'linkedin.com/in/phanhlam', href: contact.linkedin, keywords: 'profile' },
 ];
@@ -182,10 +182,7 @@ const items: Item[] = [
           window.location.href = `mailto:${contact.email}`;
         }
       } else if (action === 'resume') {
-        const a = document.createElement('a');
-        a.href = contact.resume;
-        a.download = 'Harvey_Phan_Resume.pdf';
-        a.click();
+        window.open(contact.resume, '_blank', 'noopener');
       } else if (o.dataset.href) {
         const url = new URL(o.dataset.href, window.location.href);
         if (url.origin === window.location.origin) window.location.href = url.href;
