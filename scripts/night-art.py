@@ -1,9 +1,10 @@
 """Night prints of the etchings: the cobalt-on-cream plates in src/assets/art printed again in cream
 ink on navy paper, like a silver engraving. Ink density becomes cream line, the paper becomes the
-page's navy, so the faded edges still melt into the page. The G1 gets a navy body under cream lines.
+page's navy, so the faded edges still melt into the page. The Quad's plate also gets the G1, lying
+on its stomach in the lawn reading a book (g1-reading.jpg), printed into the plate itself.
 
 Run from the repo root: python3 scripts/night-art.py  (needs Pillow and NumPy)
-Writes src/assets/art/<name>-night.jpg and src/assets/art/g1-night.png.
+Writes src/assets/art/<name>-night.jpg.
 """
 from pathlib import Path
 
@@ -23,43 +24,62 @@ def luminance(rgb):
     return 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
 
 
-def plate(name, foot=0.0, amount=AMOUNT):
-    """foot: the share of the plate's height, at the bottom, that fades out into the page."""
-    rgb = np.asarray(Image.open(ART / f"{name}.jpg").convert("RGB")).astype(float) / 255
-    ink = np.clip((PAPER_L - luminance(rgb)) / (PAPER_L - DARK_L), 0, 1) ** GAMMA * amount
+def ink_of(name, amount):
+    rgb = np.asarray(Image.open(ART / name).convert("RGB")).astype(float) / 255
+    return np.clip((PAPER_L - luminance(rgb)) / (PAPER_L - DARK_L), 0, 1) ** GAMMA * amount
+
+
+def figure(name, width, amount):
+    """A figure etched on plain paper: its ink, and a mask of its body (paper inside its outline),
+    both cropped to the figure and scaled to `width`. The mask fades out along the figure's
+    bottom edge, so the lawn's own grass shows through where it touches the ground."""
+    ink = ink_of(name, amount)
+    solid = Image.fromarray(((ink > 0.06) * 255).astype("uint8"))
+    left, top, right, bottom = solid.getbbox()
+    pad = 16
+    left, top = max(0, left - pad), max(0, top - pad)
+    right, bottom = min(ink.shape[1], right + pad), min(ink.shape[0], bottom + pad)
+    ink = ink[top:bottom, left:right]
+    mask = Image.fromarray(((ink > 0.06) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(9))
+    ImageDraw.floodfill(mask, (0, 0), 128)
+    mask = mask.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
+    mask = np.asarray(mask).astype(float) / 255
+    h = mask.shape[0]
+    ramp = np.clip((np.arange(h) / (h - 1) - 0.84) / 0.16, 0, 1)
+    mask *= (1 - ramp)[:, None]
+    size = (width, round(width * h / ink.shape[1]))
+    scale = lambda a: np.asarray(Image.fromarray(a.astype("float32")).resize(size, Image.LANCZOS))
+    return np.clip(scale(ink), 0, 1), np.clip(scale(mask), 0, 1)
+
+
+def plate(name, foot=0.0, amount=AMOUNT, inset=None):
+    """foot: the share of the plate's height, at the bottom, that fades out into the page.
+    inset: a figure to print into the plate after the fade: (file, width, centre x, ground y)."""
+    ink = ink_of(f"{name}.jpg", amount)
+    h = ink.shape[0]
+    fade = np.ones(h)
     if foot:
-        h = ink.shape[0]
         t = np.clip((np.arange(h) / (h - 1) - (1 - foot)) / foot, 0, 1)
-        ink *= (1 - t * t * (3 - 2 * t))[:, None]
+        fade = 1 - t * t * (3 - 2 * t)
+        ink *= fade[:, None]
+    if inset:
+        file, width, cx, ground = inset
+        fig, body = figure(file, width, amount)
+        fh = fig.shape[0]
+        y0, x0 = ground - fh, cx - fig.shape[1] // 2
+        # The figure stays crisp; only its own grass, along the bottom edge, takes the lawn's fade.
+        w = np.clip((np.arange(fh) / (fh - 1) - 0.8) / 0.2, 0, 1)
+        fig *= (1 - w * (1 - fade[y0:ground]))[:, None]
+        region = ink[y0:ground, x0 : x0 + fig.shape[1]]
+        ink[y0:ground, x0 : x0 + fig.shape[1]] = np.clip(region * (1 - body) + fig, 0, 1)
     out = GROUND + (LINE - GROUND) * ink[..., None]
     Image.fromarray((out * 255).round().astype("uint8")).save(ART / f"{name}-night.jpg", quality=90, optimize=True)
 
 
-def robot():
-    """The G1 PNG is ink only (alpha is line density). Fill its silhouette with navy, lines in cream."""
-    alpha = Image.open(ART / "g1.png").convert("RGBA").split()[3]
-    pad = 12
-    a = Image.new("L", (alpha.width + 2 * pad, alpha.height + 2 * pad), 0)
-    a.paste(alpha, (pad, pad))
-    mask = a.point(lambda v: 255 if v > 10 else 0).filter(ImageFilter.MaxFilter(5))
-    # Flood the outside, and the gap between the legs, which the dilation closes off.
-    for seed in [(0, 0), (110 + pad, 330 + pad)]:
-        if mask.getpixel(seed) == 0:
-            ImageDraw.floodfill(mask, seed, 128)
-    body = mask.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(0.6))
-    body = np.asarray(body).astype(float) / 255
-    ink = np.asarray(a).astype(float) / 255
-    colour = GROUND + (LINE - GROUND) * ink[..., None]
-    rgba = np.concatenate([colour, np.maximum(body, ink)[..., None]], -1)
-    img = Image.fromarray((rgba * 255).round().astype("uint8"))
-    img.crop(img.getbbox()).save(ART / "g1-night.png", optimize=True)
-
-
-# The Quad's lawn runs to the plate's edge; on navy it fades out above the name instead, and
-# darkens under the walkway so the G1 stands out on it.
-plate("quad", foot=0.32)
+# The Quad's lawn runs to the plate's edge; on navy it fades out above the name instead. The G1
+# reads in the lawn in front of Memorial Church, where every crop of the hero keeps it in view.
+plate("quad", foot=0.2, inset=("g1-reading.jpg", 330, 1030, 818))
 plate("dish", amount=0.76)
 for name in ["scene-palmdrive", "scene-arcade", "scene-library"]:
     plate(name, amount=0.7)
-robot()
 print("night prints written to", ART)
