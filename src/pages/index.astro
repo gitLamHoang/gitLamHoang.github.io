@@ -6,9 +6,9 @@ import Hero from '../components/Hero.astro';
 import Epigraph from '../components/Epigraph.astro';
 import Icon from '../components/Icon.astro';
 import Scenery from '../components/Scenery.astro';
-import palmDrive from '../assets/art/scene-palmdrive.jpg';
-import arcade from '../assets/art/scene-arcade.jpg';
-import library from '../assets/art/scene-library.jpg';
+import palmDrive from '../assets/art/scene-palmdrive-night.jpg';
+import arcade from '../assets/art/scene-arcade-night.jpg';
+import library from '../assets/art/scene-library-night.jpg';
 import { education, experience, honors, immc, papers, people, person, scores, tools } from '../data/profile';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);

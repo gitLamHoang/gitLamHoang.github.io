@@ -3,8 +3,8 @@
 // paper beneath it like an antique print's title, and HARP's G1 walking its waypoint route on the
 // lawn. The walk runs the same waypoint model as HARP PRs #2 and #5 (src/lib/route-model.ts).
 import { Image } from 'astro:assets';
-import quad from '../assets/art/quad.jpg';
-import g1 from '../assets/art/g1.png';
+import quad from '../assets/art/quad-night.jpg';
+import g1 from '../assets/art/g1-night.png';
 import Icon from './Icon.astro';
 import { contact, person } from '../data/profile';
 ---
@@ -14,7 +14,7 @@ import { contact, person } from '../data/profile';
     <div class="scene">
       <Image
         src={quad}
-        alt="An etching of Stanford's Main Quad: Memorial Church and the sandstone arcades, palms, Hoover Tower, and the Dish on the foothills."
+        alt="An etching of Stanford's Main Quad at night: Memorial Church and the sandstone arcades, palms, Hoover Tower, and the Dish on the foothills."
         widths={[960, 1536]}
         sizes="(max-width: 860px) 200vw, 100vw"
         loading="eager"
@@ -243,12 +243,12 @@ import { contact, person } from '../data/profile';
 
   .route {
     fill: none;
-    stroke: var(--ink);
+    stroke: var(--accent);
     stroke-width: 3.2;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 0 11;
-    opacity: 0.62;
+    opacity: 0.85;
   }
 
   .walk :global(.wp) {
