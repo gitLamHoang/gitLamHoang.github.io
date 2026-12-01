@@ -1,6 +1,8 @@
 ---
-// A plain bar: the H mark, four section links, search, and the one action. On the home page it
-// sits over the plate's sky; elsewhere it opens the page.
+// A plain bar: the H mark, five section links, search, and the one action. On the home page it
+// sits over the plate's sky; elsewhere it opens the page. Once the page scrolls it stays at the top
+// on a navy ground, steps out of the way while reading downward, comes back on any scroll up, and
+// marks the section being read.
 import Icon from './Icon.astro';
 import { contact, person } from '../data/profile';
 
@@ -12,17 +14,18 @@ const { home = false } = Astro.props;
 const links = [
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/#about' },
+  { label: 'Experience', href: '/#experience' },
   { label: 'People', href: '/#people' },
   { label: 'Research', href: '/#research' },
 ];
 ---
 
-<header class:list={['site-bar', { 'on-plate': home }]}>
+<header class:list={['site-bar', { 'on-plate': home }]} data-bar>
   <a class="mark" href="/" aria-label={`${person.name}, home`}>
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" /><path d="M8 6h5.6v7.4h4.8V6H24v20h-5.6v-7.4h-4.8V26H8Z" /></svg>
   </a>
   <nav class="links" aria-label="Sections">
-    {links.map((l) => <a class="ul-link" href={l.href}>{l.label}</a>)}
+    {links.map((l) => <a class="ul-link" href={l.href} data-section={l.href.split('#')[1]}>{l.label}</a>)}
   </nav>
   <div class="actions">
     <button type="button" class="search" data-palette-open aria-label="Search the site" aria-keyshortcuts="Meta+K Control+K">
@@ -31,28 +34,103 @@ const links = [
     <details class="menu">
       <summary>Menu</summary>
       <nav class="menu-sheet" aria-label="Sections">
-        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        {links.map((l) => <a href={l.href} data-section={l.href.split('#')[1]}>{l.label}</a>)}
       </nav>
     </details>
     <a class="btn" href={contact.resume} target="_blank" rel="noopener">Resume</a>
   </div>
 </header>
 
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  if (bar) {
+    const menu = bar.querySelector<HTMLDetailsElement>('details');
+    let lastY = scrollY;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const y = scrollY;
+      bar.classList.toggle('is-stuck', y > 40);
+      const down = y > lastY + 6;
+      const up = y < lastY - 6;
+      if (down && y > 360 && !menu?.open && !bar.contains(document.activeElement)) bar.classList.add('is-hidden');
+      else if (up || y <= 360) bar.classList.remove('is-hidden');
+      if (down || up) lastY = y;
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
+    update();
+
+    // The section in the middle of the screen lights its link, in the bar and in the phone menu.
+    const anchors = [...bar.querySelectorAll<HTMLAnchorElement>('a[data-section]')];
+    const ids = [...new Set(anchors.map((a) => a.dataset.section!))];
+    const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (sections.length) {
+      const mark = (id: string | null) => anchors.forEach((a) => a.toggleAttribute('aria-current', a.dataset.section === id));
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      sections.forEach((el) => io.observe(el));
+      addEventListener('scroll', () => scrollY < innerHeight * 0.5 && mark(null), { passive: true });
+    }
+  }
+</script>
+
 <style>
   .site-bar {
-    position: relative;
-    z-index: 20;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: calc(var(--edge) + 20px) var(--margin) 0;
+    padding: calc(var(--edge) + 20px) var(--margin) 14px;
+    border-bottom: 1px solid transparent;
+    transition:
+      transform var(--dur-move) var(--ease),
+      background-color var(--dur-fade) var(--ease),
+      border-color var(--dur-fade) var(--ease),
+      padding var(--dur-fade) var(--ease);
   }
 
-  /* On the home page the bar rides inside the plate's card, over its sky. */
+  /* On the home page the bar rides over the plate's sky, out of the flow. */
   .site-bar.on-plate {
-    position: absolute;
+    position: fixed;
     inset: 0 0 auto 0;
+  }
+
+  /* Scrolled: a navy ground under the bar, and on the home page a tighter one. */
+  .site-bar.is-stuck {
+    background: var(--bg);
+    border-bottom-color: var(--border);
+  }
+
+  .site-bar.on-plate.is-stuck {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .site-bar.is-hidden {
+    transform: translateY(-101%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-bar {
+      transition: none;
+    }
   }
 
   .mark {
@@ -85,6 +163,14 @@ const links = [
 
   .links a {
     padding: 10px 0;
+    transition: color var(--dur-fade) var(--ease);
+  }
+
+  /* The section being read. */
+  .links a[aria-current],
+  .menu-sheet a[aria-current] {
+    color: var(--clay);
+    text-decoration-color: currentColor;
   }
 
   .actions {

@@ -70,6 +70,8 @@ html {
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Section jumps land below the sticky bar. */
+  scroll-padding-top: 84px;
 }
 
 body {
