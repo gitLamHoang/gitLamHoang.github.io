@@ -4,8 +4,8 @@
   "description": "Harvey Phan, Stanford computer science: perception, planning and learning for humanoid robots.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f7f2e7",
-  "theme_color": "#f7f2e7",
+  "background_color": "#0b1430",
+  "theme_color": "#0b1430",
   "icons": [
     {
       "src": "/favicon.svg",

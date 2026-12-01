@@ -1,20 +1,21 @@
-/* Harvey Phan, printed in one ink: cobalt on cream paper, like an antique topographical etching.
-   One face (Instrument Sans), five sizes, one ground, one ink, one accent on the action. */
+/* Harvey Phan, printed at night: cream ink on navy paper, like a silver engraving of Stanford.
+   One face (Instrument Sans), five sizes, one ground, one ink, vermilion on the action and gold
+   for measured numbers and the work in progress. */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* colour: the page is paper, plates and cards are a step deeper, everything is printed in cobalt */
-  --bg: #f7f2e7;
-  --paper: #f2e9d5;
-  --paper-deep: #ebe0c8;
-  --ink: #1b2b50;
-  --muted: #45557a;
-  --accent: #24418c;
-  --accent-press: #1c3473;
-  --on-accent: #f7f2e7;
-  /* the second ink, a fired clay: measured numbers and the marks of work in progress */
-  --clay: #a4492a;
+  /* colour: the page is navy paper, plates and cards are a step lighter, everything is printed in cream */
+  --bg: #0b1430;
+  --paper: #111c3d;
+  --paper-deep: #17244a;
+  --ink: #efe3c6;
+  --muted: #aeb6cc;
+  --accent: #ec5a36;
+  --accent-press: #f2734f;
+  --on-accent: #0b1430;
+  /* the second ink, gold: measured numbers and the marks of work in progress */
+  --clay: #e2b357;
 
   /* names the command palette still reads */
   --text: var(--ink);
@@ -22,7 +23,7 @@
   --text-3: var(--muted);
   --surface-1: var(--paper);
   --surface-2: var(--paper-deep);
-  --border: #d9cdb3;
+  --border: #26386a;
 
   /* type: one family, five steps */
   --font: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
