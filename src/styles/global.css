@@ -172,11 +172,13 @@ button {
 
 /* ---------- the five sizes ---------- */
 
+/* Section and page titles are set in the gold, so each one stands out on the navy. */
 .t-head {
   font-size: var(--step-head);
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 500;
+  color: var(--clay);
 }
 
 .t-lead {
