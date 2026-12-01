@@ -5,10 +5,10 @@ line: 'A game-theoretic planner that steers HARP''s Unitree G1 through people, f
 summary: A LiDAR-to-velocity avoidance layer for HARP's walking Unitree G1, with tracking, crowd forecasting, and a game-theoretic planner that steers through people in simulation.
 org: HARP, Stanford Student Robotics
 role: Software Engineer Lead, Human Perception & Social Interaction Team
-dates: Oct 2026 - Present
-order: 1
+dates: Oct 2026 - Nov 2026
+order: 2
 overview: HARP, the Humanoid Athletic Robotics Project at Stanford Student Robotics, is building a Unitree G1 humanoid that can work in human spaces, walking naturally, getting around obstacles, finding people, and approaching them. Every command reaches the motors through HARP's safety harness and runs in MuJoCo first; walking comes from NVIDIA's GR00T locomotion policy.
-contribution: "I lead navigation for the Human Perception & Social Interaction Team. My current work is a predictive avoidance layer between Nav2's route and the walking policy. It turns LiDAR and the head depth camera into tracked people, then plans the G1's body-frame velocity five times a second. On my branch the planner is now a game-theoretic core, after BRNE (Sun et al., IJRR 2024); the earlier sampling MPC is on main as an opt-in (PR #15) and stays selectable. Before this I built the team's waypoint routes, manual takeover, odometry route recorder, and speed and turn ramping."
+contribution: "I led navigation for the Human Perception & Social Interaction Team. My last work there was a predictive avoidance layer between Nav2's route and the walking policy. It turns LiDAR and the head depth camera into tracked people, then plans the G1's body-frame velocity five times a second. On my branch the planner became a game-theoretic core, after BRNE (Sun et al., IJRR 2024); the earlier sampling MPC is on main as an opt-in (PR #15) and stays selectable. Before this I built the team's waypoint routes, manual takeover, odometry route recorder, and speed and turn ramping."
 claim: Planning with the crowd as players, rather than forecasting everyone straight on, gets the G1 to goals on worlds it has never seen, where the sampling MPC stops short.
 result: 'On four held-out worlds made before any run, the game core reached the goal in 3 of 4 runs and the sampling MPC in 0 of 4, with 0 contacts for both (commit 48d8ab7). In the newest suite, 10 runs at commit 7ce8c00, it reached the goal in 5 of 10, passed every check in 2 of 10, and had 1 contact.'
 highlight: reached the goal in 3 of 4 runs and the sampling MPC in 0 of 4

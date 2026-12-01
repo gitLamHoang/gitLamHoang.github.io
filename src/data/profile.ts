@@ -6,15 +6,15 @@ export const person = {
   name: 'Harvey Phan',
   legalName: 'Phan Hoang Lam',
   siteTitle: 'Harvey Phan',
-  statement: 'I build perception, planning and learning for humanoid robots.',
-  lede: 'Computer science at Stanford. I build perception, planning and learning for humanoid robots, now at HARP and the Stanford Movement Lab.',
+  statement: 'I build estimation, control and learning for robots.',
+  lede: 'Computer science at Stanford. I build estimation and control for underwater robots at Stanford AUV, and learning for humanoid robots at the Stanford Movement Lab.',
   about:
-    "I study computer science at Stanford, class of 2030. I lead navigation for HARP's Human Perception and Social Interaction Team on the Unitree G1, work on reinforcement learning and diffusion at the Stanford Movement Lab, and write estimation and control for Stanford AUV. Before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
+    "I study computer science at Stanford, class of 2030. My main focus is Stanford AUV, where I write the physics-based estimation and control for the team's eight-thruster sub. I also work on reinforcement learning and diffusion for humanoid robots at the Stanford Movement Lab. Before that I led navigation for HARP's Human Perception and Social Interaction Team on the Unitree G1, and before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
   intro:
-    'CS at Stanford. Software Engineer Lead for the Human Perception & Social Interaction Team at HARP, Stanford Student Robotics, and software engineer at POSH (YC W22) and Stanford AUV.',
-  now: "Now: game-theoretic crowd navigation for HARP's Unitree G1",
+    'CS at Stanford. Software engineer at Stanford AUV and POSH (YC W22), and Humanoid Robots Researcher at the Stanford Movement Lab.',
+  now: "Now: physics-based estimation and control for Stanford AUV's eight-thruster sub",
   description:
-    'Harvey Phan, Stanford computer science: perception, planning and learning for humanoid robots, at HARP and the Stanford Movement Lab.',
+    'Harvey Phan, Stanford computer science: estimation and control for underwater robots at Stanford AUV, and learning for humanoid robots at the Stanford Movement Lab.',
 };
 
 export const contact = {
@@ -58,19 +58,19 @@ export interface Role {
 
 export const experience: Role[] = [
   {
+    org: 'Stanford Autonomous Underwater Vehicle',
+    context: "Stanford Student Robotics' RoboSub team, building an eight-thruster AUV",
+    title: 'Software Engineer',
+    detail: 'Physics-based EKF and model-based PID control; mission routes for pool tests',
+    dates: 'Sep 2026 - Present',
+    work: 'auv-estimation-control',
+  },
+  {
     org: 'Stanford Movement Lab',
     title: 'Humanoid Robots Researcher',
     mentor: 'Takara Truong',
     focus: 'Reinforcement Learning and Diffusion',
     dates: 'Nov 2026 - Present',
-  },
-  {
-    org: 'Humanoid Athletic Robotics Project (HARP)',
-    context: "Stanford Student Robotics' humanoid program, building on the Unitree G1",
-    title: 'Software Engineer Lead, Human Perception & Social Interaction Team',
-    detail: 'Predictive crowd navigation (game-theoretic planner, sampling MPC baseline), waypoint routes, manual takeover, motion smoothing',
-    dates: 'Oct 2026 - Present',
-    work: 'harp-crowd-navigation',
   },
   {
     org: 'POSH (YC W22)',
@@ -79,12 +79,12 @@ export const experience: Role[] = [
     dates: 'Sep 2026 - Present',
   },
   {
-    org: 'Stanford Autonomous Underwater Vehicle',
-    context: "Stanford Student Robotics' RoboSub team, building an eight-thruster AUV",
-    title: 'Software Engineer',
-    detail: 'Physics-based EKF and model-based PID control; mission routes for pool tests',
-    dates: 'Sep 2026 - Present',
-    work: 'auv-estimation-control',
+    org: 'Humanoid Athletic Robotics Project (HARP)',
+    context: "Stanford Student Robotics' humanoid program, building on the Unitree G1",
+    title: 'Software Engineer Lead, Human Perception & Social Interaction Team',
+    detail: 'Predictive crowd navigation (game-theoretic planner, sampling MPC baseline), waypoint routes, manual takeover, motion smoothing',
+    dates: 'Oct 2026 - Nov 2026',
+    work: 'harp-crowd-navigation',
   },
   {
     org: 'Pfizer',

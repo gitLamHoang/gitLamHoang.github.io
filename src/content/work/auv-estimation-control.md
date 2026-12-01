@@ -6,7 +6,7 @@ summary: A custom extended Kalman filter and model-based control for Stanford Ro
 org: Stanford AUV, Stanford Student Robotics
 role: Software Engineer
 dates: Sep 2026 - Present
-order: 2
+order: 1
 overview: Stanford Student Robotics' RoboSub team builds an eight-thruster autonomous underwater vehicle that runs ROS 2 Humble on a Jetson AGX Orin. Each tick, an Xsens IMU, a Doppler velocity log (DVL), a depth sensor, and a camera heading correction feed an EKF; six PID loops compare its estimate with the mission's desired pose at 60 Hz; and a pseudo-inverse splits the resulting wrench across the eight thrusters. Today both the filter and the controller treat the sub as a body with no water physics.
 contribution: I'm building the water physics into both. I'm deriving the vehicle's underwater equations of motion after Fossen, writing a custom EKF whose prediction step integrates them from the commanded thrust, fitting the hydrodynamic coefficients from logged runs, and adding model-based control on top of the PID. Before this I traced the whole sense-to-thruster pipeline from source and wrote the mission route for the team's 1 November pool test.
 claim: A filter and controller that know how the sub moves through water should drift less between DVL updates and track the mission more closely than a constant-velocity filter and six independent PID loops.
