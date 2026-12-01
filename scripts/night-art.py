@@ -1,7 +1,8 @@
 """Night prints of the etchings: the cobalt-on-cream plates in src/assets/art printed again in cream
 ink on navy paper, like a silver engraving. Ink density becomes cream line, the paper becomes the
 page's navy, so the faded edges still melt into the page. The Quad's plate also gets the G1, lying
-on its stomach in the lawn reading a book (g1-reading.jpg), printed into the plate itself.
+on its stomach in the lawn reading a book (g1-reading.jpg), printed into the plate itself. The AUV
+plate (auv.jpg) is printed deeper, so its water sinks back and the vehicle's line work glows.
 
 Run from the repo root: python3 scripts/night-art.py  (needs Pillow and NumPy)
 Writes src/assets/art/<name>-night.jpg.
@@ -76,10 +77,28 @@ def plate(name, foot=0.0, amount=AMOUNT, inset=None):
     Image.fromarray((out * 255).round().astype("uint8")).save(ART / f"{name}-night.jpg", quality=90, optimize=True)
 
 
+def deep(name):
+    """A plate whose water is a dense mid-tone: mid-tones sink and only dense line work stays bright,
+    and the plate fades out on every edge, softly at the left where a caption sits over it."""
+    rgb = np.asarray(Image.open(ART / f"{name}.jpg").convert("RGB")).astype(float) / 255
+    lum = luminance(rgb)
+    paper = np.percentile(lum, 97)
+    ink = np.clip(np.clip((paper - lum) / (paper - DARK_L), 0, 1) ** 1.9 * 1.15, 0, 0.9)
+    ss = lambda t: t * t * (3 - 2 * t)
+    y = np.linspace(0, 1, ink.shape[0])
+    x = np.linspace(0, 1, ink.shape[1])
+    fy = ss(np.clip((y - 0.13) / 0.14, 0, 1)) * ss(np.clip((0.86 - y) / 0.16, 0, 1))
+    fx = ss(np.clip((x - 0.02) / 0.4, 0, 1)) * ss(np.clip((1 - x) / 0.09, 0, 1))
+    ink *= fy[:, None] * fx[None, :]
+    out = GROUND + (LINE - GROUND) * ink[..., None]
+    Image.fromarray((out * 255).round().astype("uint8")).save(ART / f"{name}-night.jpg", quality=90, optimize=True)
+
+
 # The Quad's lawn runs to the plate's edge; on navy it fades out above the name instead. The G1
 # reads in the lawn in front of Memorial Church, where every crop of the hero keeps it in view.
 plate("quad", foot=0.2, inset=("g1-reading.jpg", 330, 1030, 818))
 plate("dish", amount=0.76)
-for name in ["scene-palmdrive", "scene-arcade", "scene-library"]:
+for name in ["scene-arcade", "scene-library"]:
     plate(name, amount=0.7)
+deep("auv")
 print("night prints written to", ART)

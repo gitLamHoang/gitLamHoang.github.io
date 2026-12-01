@@ -7,14 +7,20 @@ export const person = {
   legalName: 'Phan Hoang Lam',
   siteTitle: 'Harvey Phan',
   statement: 'I build estimation, control and learning for robots.',
-  lede: 'Computer science at Stanford. I build estimation and control for underwater robots at Stanford AUV, and learning for humanoid robots at the Stanford Movement Lab.',
+  lede: 'Computer science at Stanford. I build estimation, control and learning for robots.',
+  /** The phrase of the lede set in gold. */
+  ledeMark: 'estimation, control and learning',
+  /** The hero's short list of where that work happens now. */
+  now: [
+    { org: 'Stanford Student Robotics', what: 'Estimation and control for the AUV team' },
+    { org: 'Stanford Movement Lab', what: 'Learning for humanoid robots' },
+  ],
   about:
-    "I study computer science at Stanford, class of 2030. My main focus is Stanford AUV, where I write the physics-based estimation and control for the team's eight-thruster sub. I also work on reinforcement learning and diffusion for humanoid robots at the Stanford Movement Lab. Before that I led navigation for HARP's Human Perception and Social Interaction Team on the Unitree G1, and before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
+    "I study computer science at Stanford, class of 2030. At Stanford Student Robotics my main focus is the AUV team, where I write the physics-based estimation and control for its eight-thruster sub; before that I led navigation for the HARP humanoid team on the Unitree G1. I also work on reinforcement learning and diffusion for humanoid robots at the Stanford Movement Lab. Before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
   intro:
-    'CS at Stanford. Software engineer at Stanford AUV and POSH (YC W22), and Humanoid Robots Researcher at the Stanford Movement Lab.',
-  now: "Now: physics-based estimation and control for Stanford AUV's eight-thruster sub",
+    'CS at Stanford. Software engineer at Stanford Student Robotics and POSH (YC W22), and Humanoid Robots Researcher at the Stanford Movement Lab.',
   description:
-    'Harvey Phan, Stanford computer science: estimation and control for underwater robots at Stanford AUV, and learning for humanoid robots at the Stanford Movement Lab.',
+    'Harvey Phan, Stanford computer science: estimation and control for underwater robots at Stanford Student Robotics, and learning for humanoid robots at the Stanford Movement Lab.',
 };
 
 export const contact = {
@@ -41,11 +47,23 @@ export const affiliations = [
   { name: 'International Mathematical Modeling Challenge', note: 'Honorable Mention, 2024 and 2025' },
 ];
 
+/** One team inside an organization, with its own role and dates. */
+export interface Team {
+  name: string;
+  title: string;
+  dates: string;
+  detail?: string;
+  /** Project page slug, when there is one. */
+  work?: string;
+}
+
 export interface Role {
   org: string;
   /** What the organization or team is, in one line. */
   context?: string;
-  title: string;
+  /** The role; an organization with several teams gives each its own in `teams` instead. */
+  title?: string;
+  teams?: Team[];
   detail?: string;
   /** Who guides the work, shown as "Mentored by". */
   mentor?: string;
@@ -58,12 +76,24 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    org: 'Stanford Autonomous Underwater Vehicle',
-    context: "Stanford Student Robotics' RoboSub team, building an eight-thruster AUV",
-    title: 'Software Engineer',
-    detail: 'Physics-based EKF and model-based PID control; mission routes for pool tests',
+    org: 'Stanford Student Robotics',
     dates: 'Sep 2026 - Present',
-    work: 'auv-estimation-control',
+    teams: [
+      {
+        name: 'Stanford Autonomous Underwater Vehicle',
+        title: 'Software Engineer',
+        dates: 'Sep 2026 - Present',
+        detail: 'Physics-based EKF and model-based PID control for the eight-thruster RoboSub vehicle; mission routes for pool tests',
+        work: 'auv-estimation-control',
+      },
+      {
+        name: 'Humanoid Athletic Robotics Project (HARP)',
+        title: 'Software Engineer Lead, Human Perception & Social Interaction Team',
+        dates: 'Oct 2026 - Nov 2026',
+        detail: 'Predictive crowd navigation for the Unitree G1 (game-theoretic planner, sampling MPC baseline), waypoint routes, manual takeover, motion smoothing',
+        work: 'harp-crowd-navigation',
+      },
+    ],
   },
   {
     org: 'Stanford Movement Lab',
@@ -77,14 +107,6 @@ export const experience: Role[] = [
     title: 'Software Engineer',
     detail: 'AI infrastructure, modeling, time series',
     dates: 'Sep 2026 - Present',
-  },
-  {
-    org: 'Humanoid Athletic Robotics Project (HARP)',
-    context: "Stanford Student Robotics' humanoid program, building on the Unitree G1",
-    title: 'Software Engineer Lead, Human Perception & Social Interaction Team',
-    detail: 'Predictive crowd navigation (game-theoretic planner, sampling MPC baseline), waypoint routes, manual takeover, motion smoothing',
-    dates: 'Oct 2026 - Nov 2026',
-    work: 'harp-crowd-navigation',
   },
   {
     org: 'Pfizer',

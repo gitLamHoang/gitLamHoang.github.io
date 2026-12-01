@@ -6,6 +6,11 @@ import { Image } from 'astro:assets';
 import quad from '../assets/art/quad-night.jpg';
 import Icon from './Icon.astro';
 import { contact, person } from '../data/profile';
+
+// The first sentence takes its own line; the marked phrase is set in gold.
+const [pre, post] = person.lede.split(person.ledeMark);
+const cut = pre.indexOf('. ') + 1;
+const [first, rest] = [pre.slice(0, cut), pre.slice(cut)];
 ---
 
 <section class="hero" aria-labelledby="name">
@@ -23,7 +28,17 @@ import { contact, person } from '../data/profile';
   </div>
 
   <div class="intro" data-intro>
-    <p class="lede">{person.lede}</p>
+    <p class="lede"><span class="first">{first}</span>{rest}<span class="hl">{person.ledeMark}</span>{post}</p>
+    <ul class="now" aria-label="Now">
+      {
+        person.now.map((n) => (
+          <li>
+            <span class="org">{n.org}</span>
+            <span class="what">{n.what}</span>
+          </li>
+        ))
+      }
+    </ul>
     <div class="cta">
       <a class="btn" href={contact.resume} target="_blank" rel="noopener">View resume <Icon name="arrowUpRight" /></a>
       <a class="link" href={`mailto:${contact.email}`}>Email me <Icon name="arrowUpRight" /></a>
@@ -88,13 +103,55 @@ import { contact, person } from '../data/profile';
     z-index: 2;
     top: calc(var(--edge) + 20px + 44px + clamp(36px, 8vh, 104px));
     left: var(--margin);
-    max-width: min(30ch, 34vw);
+    max-width: min(34ch, 36vw);
   }
 
   .lede {
+    max-width: 22ch;
     font-size: var(--step-lead);
-    line-height: 1.35;
-    letter-spacing: -0.012em;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .hl {
+    color: var(--clay);
+  }
+
+  .first {
+    display: block;
+  }
+
+  /* Where the work happens now: one short row each, a gold dot for current work. */
+  .now {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .now li {
+    position: relative;
+    display: grid;
+    padding-left: 20px;
+  }
+
+  .now li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--clay);
+  }
+
+  .org {
+    font-weight: 600;
+  }
+
+  .what {
+    font-size: var(--step-small);
+    color: var(--muted);
   }
 
   .cta {
@@ -149,6 +206,10 @@ import { contact, person } from '../data/profile';
       --n: 1;
     }
 
+    .intro > :nth-child(3) {
+      --n: 2;
+    }
+
     .scene :global(img) {
       animation: settle 2.6s var(--ease) both;
     }
@@ -196,8 +257,14 @@ import { contact, person } from '../data/profile';
     }
 
     .lede {
-      font-size: 1.125rem;
-      line-height: 1.45;
+      max-width: 26ch;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .now {
+      margin-top: 16px;
+      gap: 8px;
     }
 
     .cta {
