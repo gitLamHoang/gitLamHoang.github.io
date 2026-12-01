@@ -65,43 +65,50 @@ const scholarly = papers.map((p) => ({
 <Base structured={scholarly} home>
   <Hero />
 
-  <!-- ---------- work: the lead project large, the other four in a grid of two, each with a real figure ---------- -->
+  <!-- ---------- work: one row per project, read left to right: what it is, what it measured, who it
+       was for, then a real figure from the work on the same paper plate ---------- -->
   <section class="section wrap" id="work" aria-labelledby="work-title">
     <div class="sec-head" data-reveal>
       <h2 id="work-title" class="t-head">Selected work</h2>
       <Epigraph quote="work" />
     </div>
 
-    <div class="work">
+    <ol class="ledger">
       {
-        work.map((w, i) => {
+        work.map((w) => {
           const live = w.data.dates.includes('Present');
           return (
-            <article class:list={['card', { 'card-lead': i === 0 }]} data-reveal>
-              <div class:list={['panel', { 'is-cover': w.data.figure.fit === 'cover' }]}>
-                <Image
-                  src={w.data.figure.src}
-                  alt=""
-                  widths={[480, 800, 1200, 1600]}
-                  sizes={i === 0 ? '(max-width: 860px) 100vw, 56vw' : '(max-width: 860px) 100vw, 46vw'}
-                />
-              </div>
-              <div class="card-text">
-                <p class="t-small muted">
-                  {live && <span class="dot" aria-hidden="true" />}
-                  {w.data.org} · {w.data.dates}
-                </p>
-                <h3 class="card-title">
-                  <a href={`/work/${w.id}/`} class="card-link">
+            <li class="entry" data-reveal>
+              <div class="entry-text">
+                <h3 class="entry-title">
+                  <a href={`/work/${w.id}/`} class="entry-link">
                     {w.data.short} <Icon name="arrowRight" />
                   </a>
                 </h3>
-                <p>{w.data.line}</p>
+                <p class="entry-line">{w.data.line}</p>
                 {w.data.stat && (
-                  <p class="result">
-                    <strong class="tnum clay">{w.data.stat.value}</strong> {w.data.stat.label}
+                  <p class="entry-stat">
+                    <strong class="tnum">{w.data.stat.value}</strong>
+                    <span>{w.data.stat.label}</span>
                   </p>
                 )}
+                <dl class="entry-meta t-small">
+                  <div>
+                    <dt class="muted">Organization</dt>
+                    <dd>{w.data.org}</dd>
+                  </div>
+                  <div>
+                    <dt class="muted">Role</dt>
+                    <dd>{w.data.role}</dd>
+                  </div>
+                  <div>
+                    <dt class="muted">When</dt>
+                    <dd>
+                      {live && <span class="dot" aria-hidden="true" />}
+                      {w.data.dates}
+                    </dd>
+                  </div>
+                </dl>
                 {w.data.stack && (
                   <ul class="tags" aria-label="Stack">
                     {w.data.stack.slice(0, 4).map((t) => (
@@ -110,11 +117,14 @@ const scholarly = papers.map((p) => ({
                   </ul>
                 )}
               </div>
-            </article>
+              <div class:list={['panel', { 'is-cover': w.data.figure.fit === 'cover' }]}>
+                <Image src={w.data.figure.src} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" />
+              </div>
+            </li>
           );
         })
       }
-    </div>
+    </ol>
     <Scenery src={palmDrive} position="50% 45%" />
   </section>
 
@@ -256,46 +266,87 @@ const scholarly = papers.map((p) => ({
     padding-top: clamp(40px, 4.5vw, 72px);
   }
 
-  .work {
+  /* One row per project under a fine rule: the text in seven columns, the figure in five. */
+  .ledger {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(48px, 5vw, 80px) var(--col-gap);
   }
 
-  .card {
+  .entry {
     position: relative;
     display: grid;
-    gap: 20px;
-    align-content: start;
-  }
-
-  /* The lead project spans the row: its figure on the left, its text beside it. */
-  .card-lead {
-    grid-column: 1 / -1;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(24px, 4vw, 64px);
-    align-items: center;
+    column-gap: clamp(32px, 5vw, 88px);
+    align-items: start;
+    padding-block: clamp(32px, 3.6vw, 56px);
+    border-top: 1px solid var(--border);
   }
 
-  .card-text {
+  .entry:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .entry-text {
     display: grid;
-    gap: 8px;
-    max-width: 52ch;
+    align-content: start;
+    gap: 14px;
   }
 
-  .card-text .tags {
-    margin-top: 8px;
-  }
-
-  .card-title {
-    margin-top: 2px;
+  .entry-title {
     font-size: var(--step-lead);
-    line-height: 1.25;
-    letter-spacing: -0.012em;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     font-weight: 500;
   }
 
-  .card-link {
+  .entry-line {
+    max-width: 50ch;
+    color: var(--muted);
+  }
+
+  /* The headline number in gold, with what it counts beside it. */
+  .entry-stat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 34ch);
+    justify-content: start;
+    align-items: baseline;
+    gap: 4px 18px;
+    margin-top: 6px;
+  }
+
+  .entry-stat strong {
+    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--clay);
+    white-space: nowrap;
+  }
+
+  .entry-stat span {
+    font-size: var(--step-small);
+    line-height: 1.45;
+  }
+
+  /* Who it was for, in three short columns. */
+  .entry-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 12px var(--col-gap);
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .entry-meta dd {
+    margin-top: 2px;
+  }
+
+  .entry .tags {
+    margin-top: 2px;
+  }
+
+  .entry-link {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.2em;
@@ -303,7 +354,7 @@ const scholarly = papers.map((p) => ({
     transition: text-decoration-color var(--dur-fade) var(--ease);
   }
 
-  .card-link :global(.icon) {
+  .entry-link :global(.icon) {
     display: inline-block;
     width: 0.8em;
     height: 0.8em;
@@ -312,27 +363,23 @@ const scholarly = papers.map((p) => ({
     transition: transform var(--dur-move) var(--ease);
   }
 
-  /* The whole card is the link's target. */
-  .card-link::after {
+  /* The whole row is the link's target. */
+  .entry-link::after {
     content: '';
     position: absolute;
     inset: 0;
   }
 
-  .result strong {
-    font-weight: 600;
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .card:hover .panel :global(img) {
+    .entry:hover .panel :global(img) {
       transform: scale(1.02);
     }
 
-    .card:hover .card-link {
+    .entry:hover .entry-link {
       text-decoration-color: currentColor;
     }
 
-    .card:hover .card-link :global(.icon) {
+    .entry:hover .entry-link :global(.icon) {
       transform: translateX(3px);
     }
   }
@@ -524,13 +571,23 @@ const scholarly = papers.map((p) => ({
   /* ---------- phones and tablets: one column ---------- */
 
   @media (max-width: 860px) {
-    .work {
+    /* The figure leads each project on a phone, then the text under it. */
+    .entry {
       grid-template-columns: minmax(0, 1fr);
+      row-gap: 22px;
     }
 
-    .card-lead {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 20px;
+    .entry .panel {
+      order: -1;
+    }
+
+    .entry-meta {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .entry-meta div:nth-child(2) {
+      grid-column: 1 / -1;
+      order: 1;
     }
 
     .about-text,
