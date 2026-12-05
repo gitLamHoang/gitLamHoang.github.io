@@ -25,7 +25,7 @@ const record = [
     title: 'Papers',
     rows: [
       { item: balancing.title, note: balancing.venue, value: '2025', href: `https://doi.org/${balancing.doi}` },
-      { item: 'AI-based forecasting of inflation, GDP and unemployment', note: `${macro.venue}. Second of six authors.`, value: '2025', href: `https://doi.org/${macro.doi}` },
+      { item: 'AI-Based Forecasting of Macroeconomic Indicators', note: `${macro.venue}. Second of six authors.`, value: '2025', href: `https://doi.org/${macro.doi}` },
     ],
   },
   {
@@ -130,7 +130,7 @@ const scholarly = papers.map((p) => ({
       <span class="now-art">
         <Image
           src={auvNight}
-          alt="An etching of an autonomous underwater vehicle hovering in a pool, its thrusters trailing bubbles, a gate on the pool floor behind it."
+          alt=""
           widths={[768, 1200, 1536]}
           sizes="100vw"
         />
@@ -755,6 +755,11 @@ const scholarly = papers.map((p) => ({
     .facts {
       grid-template-columns: 1fr 1fr;
       gap: 20px var(--col-gap);
+    }
+
+    /* Three facts in two columns: the last one takes the full row. */
+    .facts > div:last-child {
+      grid-column: 1 / -1;
     }
 
     .shot-frame {

@@ -1,13 +1,13 @@
 ---
 title: Predictive crowd navigation for a humanoid robot
 short: 'Crowd navigation for a humanoid'
-line: 'A game-theoretic planner that steers HARP''s Unitree G1 through people, five times a second.'
+line: 'A game-theoretic planner that steers HARP''s Unitree G1 through crowds in simulation, five times a second.'
 summary: A LiDAR-to-velocity avoidance layer for HARP's walking Unitree G1, with tracking, crowd forecasting, and a game-theoretic planner that steers through people in simulation.
 org: HARP, Stanford Student Robotics
 role: Software Engineer Lead, Human Perception & Social Interaction Team
 dates: Oct 2026 - Nov 2026
 order: 2
-overview: HARP, the Humanoid Athletic Robotics Project at Stanford Student Robotics, is building a Unitree G1 humanoid that can work in human spaces, walking naturally, getting around obstacles, finding people, and approaching them. Every command reaches the motors through HARP's safety harness and runs in MuJoCo first; walking comes from NVIDIA's GR00T locomotion policy.
+overview: HARP, the Humanoid Athletic Robotics Project at Stanford Student Robotics, is programming a Unitree G1 humanoid to work in human spaces, walking naturally, getting around obstacles, finding people, and approaching them. Every command reaches the motors through HARP's safety harness and runs in MuJoCo first; walking comes from NVIDIA's GR00T locomotion policy.
 contribution: "I led navigation for the Human Perception & Social Interaction Team. My last work there was a predictive avoidance layer between Nav2's route and the walking policy. It turns LiDAR and the head depth camera into tracked people, then plans the G1's body-frame velocity five times a second. On my branch the planner became a game-theoretic core, after BRNE (Sun et al., IJRR 2024); the earlier sampling MPC is on main as an opt-in (PR #15) and stays selectable. Before this I built the team's waypoint routes, manual takeover, odometry route recorder, and speed and turn ramping."
 claim: Planning with the crowd as players, rather than forecasting everyone straight on, gets the G1 to goals on worlds it has never seen, where the sampling MPC stops short.
 result: 'On four held-out worlds made before any run, the game core reached the goal in 3 of 4 runs and the sampling MPC in 0 of 4, with 0 contacts for both (commit 48d8ab7). In the newest suite, 10 runs at commit 7ce8c00, it reached the goal in 5 of 10, passed every check in 2 of 10, and had 1 contact.'
@@ -15,7 +15,7 @@ highlight: reached the goal in 3 of 4 runs and the sampling MPC in 0 of 4
 stat:
   value: '3 of 4'
   label: unseen worlds reached by the game core, against 0 of 4 for the sampling MPC
-limit: Simulation only, at a 0.5 m/s test speed with walkers who give way; it has not run on the robot. In the held-out comparison no run kept the 0.30 m clearance rule, and the newest committed code (3a87d78) has unit tests but no simulator run of its own.
+limit: Simulation only, at a 0.5 m/s test speed with walkers who give way; it has not run on the robot. In the held-out comparison no run kept the 0.30 m clearance rule, and the code at 3a87d78 has unit tests but no simulator run of its own.
 stack: [Python, ROS 2, Nav2, MuJoCo, NumPy, SciPy, Docker]
 method:
   - "Turns LiDAR and the head depth camera into tracked people with multi-object tracking, then plans the G1's body-frame velocity five times a second, inside a 0.15 s planning deadline."
@@ -86,8 +86,8 @@ The game core is written from the BRNE paper (Sun et al., IJRR 2024). The older 
 | Four held-out worlds, made before any run (commit 48d8ab7) | Game core reached the goal in 3 of 4 (78.2, 95.2, and 122.0 s; the last is over the 120 s limit), sampling MPC in 0 of 4; 0 contacts for both; 0 of 8 passed every check, with closest passes of 0.19 to 0.29 m |
 | Newest suite: atrium and the next four held-out worlds, 10 runs (commit 7ce8c00) | Reached 5 of 10 (atrium 2 of 6, held-out 3 of 4), passed every check 2 of 10, 1 contact |
 | PR #15's eight held-out worlds, sampling MPC against main's reactive filter | MPC reached 4 of 8, passed 0 of 8, 2 contacts; reactive reached 3 of 8, passed 2 of 8, 0 contacts |
-| 90 generated worlds in the planner benchmark, walkers who give way (no full simulator) | MPC to game core: passed every check 6 to 20, reached 80 to 83, median time 50 to 45 s; with walkers who never react, contacts the robot caused 47 to 38 |
-| Unit tests | 209 passed on the merged main (c123e2b); the branch tip (3a87d78) has 223, not yet run as a full suite |
+| 90 generated worlds in the planner benchmark, walkers who give way (no full simulator) | Sampling MPC vs game core: passed every check 6 vs 20, reached 80 vs 83, median time 50 vs 45 s; with walkers who never react, contacts the robot caused 47 vs 38 |
+| Unit tests | 209 passed on the merged main (c123e2b); the branch at 3a87d78 has 223, not yet run as a full suite |
 
 A run passes only when the goal is reached inside its time limit, the closest pass to people and walls is at least 0.30 m, there are no contacts and at most three recoveries, and the robot ends within 0.35 m of the goal. Walkers are movers the simulator's physics does not see, so contacts and clearance are scored offline from the logged paths.
 
@@ -115,8 +115,8 @@ The native simulator and its harness were removed on Nov 2, when testing moved t
 - Samples are small, 4 to 10 runs per suite, and the simulator varies from run to run. The four worlds of the newest suite had been seen once before, so it is not a one-shot test.
 - Clearance is the open problem: most runs pass a person or a wall closer than the 0.30 m rule, and in the 90-world benchmark 60 of 90 runs pass a person under 0.30 m for every setting tried.
 - The game core has not reached the office world's goal in any valid run.
-- The newest committed code (3a87d78) re-implements the rule the newest suite ran from a working-tree change; it has unit tests but no simulator run of its own.
+- Commit 3a87d78 re-implements the rule the newest suite ran from a working-tree change; it has unit tests but no simulator run of its own. Later branch commits, through 23a3b6c on Nov 5, are not reflected in these results.
 
 ## Team context
 
-The G1 platform, HARP's safety harness and simulator (HIM), NVIDIA's GR00T walking policy, and the Nav2 setup are team and partner infrastructure. The video and the run explorer replay a native MuJoCo trial from Nov 1, before testing moved to HIM's harness; walls are cut away to 0.9 m in the video so the robot stays visible.
+The G1 platform, HARP's safety harness and simulator (HIM), NVIDIA's GR00T walking policy, and the Nav2 setup are team and partner infrastructure. The figure above is a frame from a native MuJoCo trial on Nov 1, before testing moved to HIM's harness; walls are cut away to 0.9 m so the robot stays visible.

@@ -37,7 +37,7 @@ const links = [
         {links.map((l) => <a href={l.href} data-section={l.href.split('#')[1]}>{l.label}</a>)}
       </nav>
     </details>
-    <a class="btn" href={contact.resume} target="_blank" rel="noopener">Resume</a>
+    <a class="btn" href={contact.resume} target="_blank" rel="noopener">Resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
   </div>
 </header>
 
@@ -45,6 +45,15 @@ const links = [
   const bar = document.querySelector<HTMLElement>('[data-bar]');
   if (bar) {
     const menu = bar.querySelector<HTMLDetailsElement>('details');
+    // Picking a section closes the phone menu so it does not cover where the page lands.
+    menu?.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) menu.open = false;
+    });
+    menu?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
     let lastY = scrollY;
     let queued = false;
     const update = () => {
@@ -75,7 +84,9 @@ const links = [
     const ids = [...new Set(anchors.map((a) => a.dataset.section!))];
     const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     if (sections.length) {
-      const mark = (id: string | null) => anchors.forEach((a) => a.toggleAttribute('aria-current', a.dataset.section === id));
+      const mark = (id: string | null) => anchors.forEach((a) =>
+          a.dataset.section === id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
+        );
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) if (e.isIntersecting) mark(e.target.id);
@@ -221,6 +232,9 @@ const links = [
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
+    border-radius: var(--radius-full);
+    /* A soft navy pill keeps the label readable over the bright etching. */
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
   }
 
   .menu summary::-webkit-details-marker {
@@ -248,8 +262,10 @@ const links = [
     background: var(--bg);
   }
 
-  .menu[open] .menu-sheet {
-    animation: sheet-in var(--dur-fade) var(--ease) both;
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .menu-sheet {
+      animation: sheet-in var(--dur-fade) var(--ease) both;
+    }
   }
 
   @keyframes sheet-in {

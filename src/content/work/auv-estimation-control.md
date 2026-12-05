@@ -8,7 +8,7 @@ role: Software Engineer
 dates: Sep 2026 - Present
 order: 1
 overview: Stanford Student Robotics' RoboSub team builds an eight-thruster autonomous underwater vehicle that runs ROS 2 Humble on a Jetson AGX Orin. Each tick, an Xsens IMU, a Doppler velocity log (DVL), a depth sensor, and a camera heading correction feed an EKF; six PID loops compare its estimate with the mission's desired pose at 60 Hz; and a pseudo-inverse splits the resulting wrench across the eight thrusters. Today both the filter and the controller treat the sub as a body with no water physics.
-contribution: I'm building the water physics into both. I'm deriving the vehicle's underwater equations of motion after Fossen, writing a custom EKF whose prediction step integrates them from the commanded thrust, fitting the hydrodynamic coefficients from logged runs, and adding model-based control on top of the PID. Before this I traced the whole sense-to-thruster pipeline from source and wrote the mission route for the team's 1 November pool test.
+contribution: I'm building the water physics into both. I'm deriving the vehicle's underwater equations of motion after Fossen, writing a custom EKF whose prediction step integrates them from the commanded thrust, fitting the hydrodynamic coefficients from logged runs, and adding model-based control on top of the PID. Before this I traced the whole sense-to-thruster pipeline from source and wrote the mission route for the team's Nov 1 pool test.
 claim: A filter and controller that know how the sub moves through water should drift less between DVL updates and track the mission more closely than a constant-velocity filter and six independent PID loops.
 result: 'Reading the source pinned down what the project fixes: the filter predicts with no thrust, drag, or added mass; the IMU''s turn rate is never used; the PID''s D term subtracts a body-frame velocity from a world-frame one; and the simulator''s hydrodynamic coefficients are unsourced guesses.'
 limit: The derivation and the new filter are still being written and have not yet run in simulation or on the vehicle. Every finding above comes from reading the code, not from a bag or a pool run.
@@ -17,9 +17,9 @@ method:
   - "Models the sub with Fossen's marine-craft equations, M ν̇ + C(ν)ν + D(ν)ν + g(η) = τ: rigid-body and added-mass inertia, drag, Coriolis terms, and buoyancy, in the repository's x-forward, y-left, z-up frames."
   - "Replaces robot_localization's constant-velocity prediction with a custom EKF that integrates those dynamics from the commanded wrench, fusing the IMU's orientation and turn rate, the DVL's body-frame velocity with its lever arm, depth, and the camera's absolute heading."
   - "Fits about 20 added-mass and drag coefficients by least squares from logged runs, in one file shared with the Gazebo simulator in place of its guessed values."
-  - "Adds model feedforward to the six 60 Hz PID loops, then inverse dynamics, where the PID chooses an acceleration and the model turns it into a wrench, with gains set from natural frequency and damping; every quantity carries its frame."
+  - "Adds model feedforward to the six 60 Hz PID loops, then inverse dynamics, where the PID chooses an acceleration and the model turns it into a wrench, with gains set from a natural frequency and damping ratio; every quantity carries its frame."
   - "Validates offline before the pool: Jacobians unit-tested against numerical derivatives, recorded thrust replayed through the model against measured velocity, simulator ground truth, then bagged pool runs before and after on the team's localization stress-test mission."
-  - "Before this: wrote the mission route for the 1 November pool test, a submerge, a gate pass with a 23° roll, and two spins."
+  - "Before this: wrote the mission route for the Nov 1 pool test, a submerge, a gate pass with a 23° roll, and two spins."
 specs:
   - label: Vehicle
     value: Eight thrusters, Jetson AGX Orin, ROS 2 Humble
@@ -68,7 +68,7 @@ fitted by hand.
 - **Coefficients from data.** About 20 added-mass and drag numbers fitted by least squares from
   logged runs, shared with the simulator.
 - **Control on the model.** Feedforward from the model on top of the PID first, then inverse
-  dynamics, with gains chosen from a target natural frequency and damping.
+  dynamics, with gains chosen from a target natural frequency and damping ratio.
 
 ## How it will be checked
 

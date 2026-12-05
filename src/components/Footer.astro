@@ -11,7 +11,7 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-foot" aria-labelledby="foot-title">
+<footer class="site-foot" id="contact" aria-labelledby="foot-title">
   <h2 id="foot-title" class="sr-only">Contact and links</h2>
   <div class="cols">
     <div class="col">
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a class="ul-link" href={contact.linkedin}>LinkedIn</a></li>
         <li><a class="ul-link" href={contact.github}>GitHub</a></li>
-        <li><a class="ul-link" href={contact.resume} target="_blank" rel="noopener">Resume</a></li>
+        <li><a class="ul-link" href={contact.resume} target="_blank" rel="noopener">Resume<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
       </ul>
     </div>
     <Epigraph quote="footer" class="col foot-quote" />

@@ -16,9 +16,11 @@ interface Props {
   structured?: Record<string, unknown>[];
   /** The home page lays the bar over its plate instead of above the page. */
   home?: boolean;
+  /** Keeps the page out of search results and leaves out its canonical URL (the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description = person.description, image = '/og.png', structured = [], home = false } = Astro.props;
+const { title, description = person.description, image = '/og.png', structured = [], home = false, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${person.siteTitle}` : `${person.name}, robotics and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -44,7 +46,7 @@ const jsonLd = structured.length ? [personLd, ...structured] : personLd;
     <meta name="color-scheme" content="dark" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -54,7 +56,7 @@ const jsonLd = structured.length ? [personLd, ...structured] : personLd;
     <meta property="og:site_name" content={person.siteTitle} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={title ? `${title}, by ${person.name}` : `${person.name}'s portfolio`} />
     <meta property="og:image:width" content="1200" />

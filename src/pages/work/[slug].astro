@@ -83,7 +83,7 @@ const { Content } = await render(entry);
     <!-- ---------- the headline number, the result, and its limit on one quiet line ---------- -->
     <section class="wrap grid outcome section" aria-labelledby="result-title" data-reveal>
       <h2 id="result-title" class="sr-only">Result</h2>
-      {stat && <p class="stat tnum">{stat.value}</p>}
+      {stat && <p class:list={['stat tnum', { 'is-long': stat.value.length > 6 }]}>{stat.value}</p>}
       <div class="outcome-text">
         {stat && <p class="t-lead">{stat.label}</p>}
         <p>{result}</p>
@@ -251,7 +251,7 @@ const { Content } = await render(entry);
   /* ---------- outcome ---------- */
 
   .outcome {
-    align-items: end;
+    align-items: start;
   }
 
   .stat {
@@ -261,6 +261,13 @@ const { Content } = await render(entry);
     font-weight: 500;
     line-height: 0.82;
     letter-spacing: -0.05em;
+    white-space: nowrap;
+    margin-top: -0.06em;
+  }
+
+  /* A long value ("390 of 399") stays on one line inside its columns. */
+  .stat.is-long {
+    font-size: clamp(3rem, 1.2rem + 4.2vw, 6rem);
   }
 
   .outcome-text {
@@ -365,7 +372,7 @@ const { Content } = await render(entry);
     grid-row: 1;
     align-self: start;
     position: sticky;
-    top: 32px;
+    top: 104px;
   }
 
   .sources h2 {

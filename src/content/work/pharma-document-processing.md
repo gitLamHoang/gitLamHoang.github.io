@@ -36,15 +36,15 @@ specs:
   - label: Date order
     value: Unanimous same-notice vote; abstains on conflict
 links:
-  - label: Public workspace
+  - label: Repository (snapshot a2fa9e5)
+    href: https://github.com/gitLamHoang/pharma-ocr-date-rag/tree/a2fa9e51dac79197ec8109345f46cafe9de523f7
+  - label: Live app (rebuilt Nov 2026)
     href: https://gitlamhoang.github.io/pharma-ocr-date-rag/
-  - label: Repository
-    href: https://github.com/gitLamHoang/pharma-ocr-date-rag
 figure:
   src: ../../assets/work/pharma-public-notices.png
   alt: The public notices workspace on grid paper, with an ambiguous expiry date selected and the same-notice dates that suggest its day-first reading listed beside the source row.
   caption: The public continuation. An ambiguous date cites the dates in its own notice that settle its reading, and stays unresolved until a reviewer confirms it.
-  href: https://gitlamhoang.github.io/pharma-ocr-date-rag/
+  href: https://github.com/gitLamHoang/pharma-ocr-date-rag/tree/a2fa9e51dac79197ec8109345f46cafe9de523f7
 sources:
   - Current CV (Pharmaceutical Document Processing, AI Engineer Apprenticeship, Pfizer)
   - Earlier resume (OCR/LLM tools, demo UI, technical report)
@@ -71,7 +71,7 @@ A supplier document can carry manufacturing, expiry, inspection, audit, and arri
 - A trained table-column classifier (character TF-IDF and logistic regression, fitted on 36 notices with chronological document-group splits, against keyword and majority baselines).
 - A searchable register of 742 source-linked date cells from those English notices, plus a separate synthetic workflow that parses dates in English, French, German, Spanish, and Vietnamese.
 - Ambiguity kept visible: when `09/10/2026` has two valid readings, the value stays unresolved and both candidates are shown.
-- A date-order resolver. A date like `31/10/2026` can only be day-first, so it is evidence for its whole document. When every such date in a notice agrees, the ambiguous dates get a suggested reading with the cited cells; any conflict or missing evidence abstains. It suggests a reading for 118 of 123 ambiguous public dates (5 abstain, 0 conflicts). Hiding each of 399 order-revealing dates and predicting it from the rest of its notice agrees 390 times, disagrees 0 times, and abstains 9 times. On authored fixtures with a declared convention, 4 of 4 suggestions are correct.
+- A date-order resolver. A date like `31/10/2026` can only be day-first, so it is evidence for its whole document. When every such date in a notice agrees, the ambiguous dates get a suggested reading with the cited cells; on any conflict or missing evidence it abstains. It suggests a reading for 118 of 123 ambiguous public dates (5 abstain, 0 conflicts). Hiding each of 399 order-revealing dates and predicting it from the rest of its notice agrees 390 times, disagrees 0 times, and abstains 9 times. On authored fixtures with a declared convention, 4 of 4 suggestions are correct.
 - A browser workspace redesigned as an evidence ledger, with source rows, the cited order evidence, reasoned review decisions, and CSV and JSON exports.
 
 ## Limits

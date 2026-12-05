@@ -21,8 +21,8 @@ const items: Item[] = [
     ['Research', '/#research', 'papers math'],
     ['Experience', '/#experience', 'roles jobs'],
     ['People I have met', '/#people', 'people'],
-    ['Education and honors', '/#education', 'school scores awards'],
-    ['Get in touch', '/#contact', 'contact email phone'],
+    ['Education and honors', '/#research', 'school scores awards'],
+    ['Get in touch', '#contact', 'contact email phone'],
   ].map(([label, href, keywords]) => ({ group: 'Sections', label, href, keywords })),
   ...work.map((w) => ({
     group: 'Write-ups',
@@ -39,7 +39,7 @@ const items: Item[] = [
     keywords: 'paper doi',
   })),
   { group: 'Demos', label: 'NYC taxi demand explorer', hint: 'External demo', href: 'https://gitlamhoang.github.io/nyc-mobility-intelligence/', keywords: 'map forecast' },
-  { group: 'Demos', label: 'Pharmaceutical date review workspace', hint: 'External demo', href: 'https://gitlamhoang.github.io/pharma-ocr-date-rag/', keywords: 'pfizer ocr' },
+  { group: 'Demos', label: 'Pharmaceutical date app', hint: 'External demo, rebuilt Nov 2026', href: 'https://gitlamhoang.github.io/pharma-ocr-date-rag/', keywords: 'pfizer ocr' },
   { group: 'Actions', label: 'Copy email address', hint: contact.email, action: 'copy-email', keywords: 'mail' },
   { group: 'Actions', label: "View Harvey Phan's Resume", hint: 'Opens in a new tab', action: 'resume', keywords: 'cv pdf download' },
   { group: 'Actions', label: 'Open GitHub', hint: 'github.com/gitLamHoang', href: contact.github, keywords: 'code' },
@@ -65,7 +65,7 @@ const items: Item[] = [
       />
       <kbd>Esc</kbd>
     </div>
-    <ul id="palette-list" role="listbox" class="palette-list" data-palette-list aria-label="Results">
+    <ul id="palette-list" role="listbox" class="palette-list" data-palette-list aria-label="Results" tabindex="-1">
       {
         items.map((it, i) => (
           <li
@@ -102,11 +102,13 @@ const items: Item[] = [
     const toast = document.querySelector<HTMLElement>('[data-toast]')!;
     let visible = options;
     let active = 0;
+    let toastTimer = 0;
 
     const say = (msg: string) => {
       toast.textContent = msg;
       toast.classList.add('is-on');
-      window.setTimeout(() => toast.classList.remove('is-on'), 2200);
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 2200);
     };
 
     const wordStart = (text: string, at: number) => at === 0 || /[\s(,-]/.test(text[at - 1]);
@@ -278,6 +280,10 @@ const items: Item[] = [
     color: var(--muted);
   }
 
+  .palette-input:focus-within {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
   .palette-input input {
     flex: 1;
     min-width: 0;
@@ -391,9 +397,14 @@ const items: Item[] = [
     transform: translate(-50%, 12px);
     opacity: 0;
     pointer-events: none;
-    transition:
-      opacity var(--dur-ui) ease,
-      transform var(--dur-fade) var(--ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toast {
+      transition:
+        opacity var(--dur-ui) ease,
+        transform var(--dur-fade) var(--ease);
+    }
   }
 
   .toast.is-on {

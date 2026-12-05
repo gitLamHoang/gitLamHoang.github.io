@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import plate from '../assets/harp/film-poster.jpg';
 ---
 
-<Base title="Page not found">
+<Base title="Page not found" noindex>
   <section class="wrap grid lost" aria-labelledby="lost-title">
     <div class="lost-text" data-reveal>
       <h1 id="lost-title" class="t-head">No waypoint here</h1>
@@ -24,7 +24,7 @@ import plate from '../assets/harp/film-poster.jpg';
   .lost {
     align-items: center;
     row-gap: 40px;
-    min-height: calc(100svh - 120px);
+    min-height: min(calc(100svh - 120px), 640px);
     padding-top: 40px;
   }
 

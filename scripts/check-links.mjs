@@ -43,7 +43,7 @@ const problems = [];
 let checked = 0;
 for (const page of pages) {
   const html = await readFile(page, 'utf8');
-  const refs = [...html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map((m) => m[1]);
+  const refs = [...html.matchAll(/\s(?:href|src|poster|data-href)="([^"]+)"/g)].map((m) => m[1]);
   for (const ref of refs) {
     if (!ref.startsWith('/') && !ref.startsWith('#')) continue;
     if (ref.startsWith('//')) continue;

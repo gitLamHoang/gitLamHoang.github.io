@@ -71,7 +71,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* Section jumps land below the sticky bar. */
-  scroll-padding-top: 84px;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -494,6 +494,61 @@ button {
     --paper: #fff;
     --ink: #000;
     --muted: #444;
+    /* The night accents are too pale on paper. */
+    --clay: #6b4a00;
+    --sky: #1f3f8f;
+    --coral: #8a3a1f;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  /* The hero prints as a heading: the name first, then the intro, at text size. */
+  .hero {
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  .hero .monument {
+    order: -1;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 0.25em !important;
+    padding: 0 !important;
+    font-size: 30pt !important;
+  }
+
+  .hero .line {
+    overflow: visible !important;
+  }
+
+  .hero .intro {
+    position: static !important;
+    padding: 6pt 0 0 !important;
+  }
+
+  .now-band,
+  .scenery,
+  #people {
+    display: none !important;
+  }
+
+  main img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 60mm !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 
   @page {

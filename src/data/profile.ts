@@ -16,7 +16,7 @@ export const person = {
     { org: 'Stanford Movement Lab', what: 'Learning for humanoid robots' },
   ],
   about:
-    "I study computer science at Stanford, class of 2030. At Stanford Student Robotics my main focus is the AUV team, where I write the physics-based estimation and control for its eight-thruster sub; before that I led navigation for the HARP humanoid team on the Unitree G1. I also work on reinforcement learning and diffusion for humanoid robots at the Stanford Movement Lab. Before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
+    "I study computer science at Stanford, class of 2030. At Stanford Student Robotics my main focus is the AUV team, where I write the physics-based estimation and control for its eight-thruster sub; from October to November I also led navigation for the HARP humanoid team on the Unitree G1. I also work on reinforcement learning and diffusion for humanoid robots at the Stanford Movement Lab. Before Stanford I did machine learning research at Brown and HUST, mathematics research in Hanoi, and an AI Engineer Apprenticeship at Pfizer.",
   intro:
     'CS at Stanford. Software engineer at Stanford Student Robotics and POSH (YC W22), and Humanoid Robots Researcher at the Stanford Movement Lab.',
   description:
